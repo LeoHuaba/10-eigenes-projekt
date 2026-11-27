@@ -30,6 +30,7 @@ Dieses Repository ist eine leere Vorlage für ein eigenes Thema. Aufbau und Rege
 | `SPICKZETTEL.md` | Umsetzungsplan für 8 Stunden, Block für Block, mit Platzhaltern für euer Thema |
 | `CLAUDE.md`, `AGENTS.md` | Dieselben Regeln für den Coding-Agenten (Claude Code liest die erste, Codex die zweite Datei) |
 | `GITHUB_ANLEITUNG.md` | Eure Arbeit auf GitHub bringen, ohne Git-Kenntnisse |
+| `anleitung-orthopaedisches-gutachten.md` | Recherchierte Anleitung für ein KI-Modell: Aufbau eines orthopädisch-unfallchirurgischen Gutachtens |
 | `daten/` | Leer, für eure Testdaten |
 | `daten/QUELLEN.md` | Vorlage zum Eintragen eurer Datenquellen, mit Tipps zur Suche |
 
