@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutachten-Assistent</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --karte: #fff; --text: #1d2330; --leise: #5b6475; --rand: #d9dde5;
+    --akzent: #1f5fae; --akzent-text: #fff; --warn-bg: #fff4d6; --warn-text: #6b4e00; --warn-rand: #f0d58a;
+    --fehler: #b3261e; --ok: #1b7f3b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171d; --karte: #1d212a; --text: #e6e8ec; --leise: #9aa3b2; --rand: #333a47;
+      --akzent: #5b9be6; --akzent-text: #0b1220; --warn-bg: #3a3010; --warn-text: #f3dc95; --warn-rand: #6b5a1c;
+      --fehler: #ff8a80; --ok: #6fd38f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  .hinweis { position: sticky; top: 0; z-index: 10; background: var(--warn-bg); color: var(--warn-text);
+    border-bottom: 1px solid var(--warn-rand); padding: 10px 16px; text-align: center; font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  .unterzeile { color: var(--leise); margin: 0 0 20px; }
+  .karte { background: var(--karte); border: 1px solid var(--rand); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .karte h2 { margin: 0 0 12px; font-size: 1.15rem; }
+  .status { font-size: .95rem; color: var(--leise); }
+  .status .ok { color: var(--ok); font-weight: 600; }
+  .status .nein { color: var(--fehler); font-weight: 600; }
+  .ablage { border: 2px dashed var(--rand); border-radius: 10px; padding: 28px 16px; text-align: center; cursor: pointer; color: var(--leise); }
+  .ablage.aktiv { border-color: var(--akzent); color: var(--text); }
+  .ablage strong { color: var(--text); }
+  ul.dateien { list-style: none; padding: 0; margin: 14px 0 0; }
+  ul.dateien li { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--rand); border-radius: 8px; margin-bottom: 6px; }
+  ul.dateien .groesse { color: var(--leise); font-size: .9rem; margin-left: 6px; }
+  button { font: inherit; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--rand); background: var(--karte); color: var(--text); cursor: pointer; }
+  button.haupt { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.klein { padding: 4px 10px; font-size: .9rem; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .meldung { margin-top: 12px; color: var(--fehler); font-weight: 600; }
+  .meldung:empty { display: none; }
+  .laeuft { color: var(--leise); }
+  textarea { width: 100%; min-height: 420px; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px;
+    border: 1px solid var(--rand); border-radius: 8px; background: var(--bg); color: var(--text); resize: vertical; }
+  .vorschau { border: 1px solid var(--rand); border-radius: 8px; padding: 4px 18px; min-height: 420px; background: var(--bg); }
+  .vorschau h1 { font-size: 1.4rem; } .vorschau h2 { font-size: 1.2rem; } .vorschau h3 { font-size: 1.05rem; }
+  .reiter { display: flex; gap: 6px; margin-bottom: 10px; }
+  .reiter button[aria-pressed="true"] { border-color: var(--akzent); color: var(--akzent); font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="hinweis">Prototyp – nur Testdaten. Kein Ersatz für ärztliche Beurteilung.</div>
+<main>
+  <h1>Gutachten-Assistent</h1>
+  <p class="unterzeile">Unfallchirurgie / Orthopädie · läuft vollständig lokal auf diesem Rechner</p>
+
+  <section class="karte">
+    <div class="status" id="status">Verbindung wird geprüft …</div>
+  </section>
+
+  <section class="karte">
+    <h2>1. Befunde hochladen</h2>
+    <div class="ablage" id="ablage" tabindex="0" role="button" aria-label="Befund-Dateien auswählen">
+      <strong>Befund-Dateien (.md) hierher ziehen</strong><br>oder klicken, um Dateien auszuwählen
+    </div>
+    <input type="file" id="dateiwahl" accept=".md,.markdown,text/markdown" multiple hidden>
+    <ul class="dateien" id="dateiliste"></ul>
+    <div class="knoepfe">
+      <button class="haupt" id="erstellen" disabled>Gutachten erstellen</button>
+      <button id="abbrechen" hidden>Abbrechen</button>
+      <span class="laeuft" id="laeuft"></span>
+    </div>
+    <div class="meldung" id="meldung"></div>
+  </section>
+
+  <section class="karte" id="ergebnisKarte" hidden>
+    <h2>2. Gutachten-Entwurf prüfen und exportieren</h2>
+    <div class="reiter">
+      <button class="klein" id="reiterText" aria-pressed="true">Bearbeiten</button>
+      <button class="klein" id="reiterVorschau" aria-pressed="false">Vorschau</button>
+    </div>
+    <textarea id="ergebnis" spellcheck="true"></textarea>
+    <div class="vorschau" id="vorschau" hidden></div>
+    <div class="knoepfe">
+      <button class="haupt" id="export" disabled>Als .md herunterladen</button>
+      <button id="kopieren" disabled>Kopieren</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const befunde = []; // { name, text, groesse } – nur im Arbeitsspeicher dieser Seite
+  let vorgabeOk = false, modellOk = false, laeuft = false, abbruch = null;
+
+  async function pruefeStatus() {
+    try {
+      const s = await (await fetch('/api/status')).json();
+      modellOk = s.modellErreichbar; vorgabeOk = s.vorgabeAusgefuellt;
+      $('status').innerHTML =
+        `Modell <strong>${esc(s.modell)}</strong>: ` +
+        (modellOk ? '<span class="ok">erreichbar</span>' : '<span class="nein">nicht erreichbar – läuft der Modell-Server?</span>') +
+        ' · Gutachten-Vorgabe: ' +
+        (vorgabeOk ? '<span class="ok">ausgefüllt</span>' : '<span class="nein">noch nicht ausgefüllt (gutachten-vorgabe.md)</span>');
+    } catch {
+      $('status').innerHTML = '<span class="nein">Der App-Server antwortet nicht.</span>';
+    }
+    aktualisiere();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function aktualisiere() {
+    $('erstellen').disabled = laeuft || befunde.length === 0;
+    $('abbrechen').hidden = !laeuft;
+    const hatText = $('ergebnis').value.trim().length > 0;
+    $('export').disabled = laeuft || !hatText;
+    $('kopieren').disabled = laeuft || !hatText;
+    $('dateiliste').innerHTML = befunde.map((b, i) =>
+      `<li><span>${esc(b.name)}<span class="groesse">${(b.groesse / 1024).toFixed(1)} KB</span></span>` +
+      `<button class="klein" data-entfernen="${i}" ${laeuft ? 'disabled' : ''}>Entfernen</button></li>`).join('');
+  }
+
+  async function dateienHinzufuegen(liste) {
+    $('meldung').textContent = '';
+    const abgelehnt = [];
+    for (const f of liste) {
+      if (!/\.(md|markdown)$/i.test(f.name)) { abgelehnt.push(f.name); continue; }
+      if (befunde.some((b) => b.name === f.name)) continue;
+      befunde.push({ name: f.name, text: await f.text(), groesse: f.size });
+    }
+    if (abgelehnt.length) $('meldung').textContent = 'Nur .md-Dateien möglich. Nicht übernommen: ' + abgelehnt.join(', ');
+    aktualisiere();
+  }
+
+  const ablage = $('ablage');
+  ablage.addEventListener('click', () => $('dateiwahl').click());
+  ablage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('dateiwahl').click(); } });
+  $('dateiwahl').addEventListener('change', (e) => { dateienHinzufuegen(e.target.files); e.target.value = ''; });
+  ablage.addEventListener('dragover', (e) => { e.preventDefault(); ablage.classList.add('aktiv'); });
+  ablage.addEventListener('dragleave', () => ablage.classList.remove('aktiv'));
+  ablage.addEventListener('drop', (e) => { e.preventDefault(); ablage.classList.remove('aktiv'); dateienHinzufuegen(e.dataTransfer.files); });
+  $('dateiliste').addEventListener('click', (e) => {
+    const i = e.target.dataset.entfernen;
+    if (i !== undefined) { befunde.splice(Number(i), 1); aktualisiere(); }
+  });
+
+  $('erstellen').addEventListener('click', async () => {
+    $('meldung').textContent = '';
+    if (!vorgabeOk) await pruefeStatus();
+    if (!vorgabeOk) { $('meldung').textContent = 'Die Gutachten-Vorgabe (gutachten-vorgabe.md) ist noch nicht ausgefüllt.'; return; }
+    if ($('ergebnis').value.trim() && !confirm('Der bisherige Entwurf wird ersetzt. Fortfahren?')) return;
+
+    laeuft = true; abbruch = new AbortController();
+    $('ergebnis').value = ''; $('ergebnisKarte').hidden = false; zeigeReiter('text');
+    const start = Date.now();
+    const uhr = setInterval(() => { $('laeuft').textContent = `Gutachten wird erstellt … ${Math.round((Date.now() - start) / 1000)} s`; }, 500);
+    aktualisiere();
+    try {
+      const r = await fetch('/api/gutachten', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abbruch.signal,
+        body: JSON.stringify({ befunde: befunde.map(({ name, text }) => ({ name, text })) }),
+      });
+      if (!r.ok) {
+        let f = `Fehler (Status ${r.status})`;
+        try { f = (await r.json()).fehler || f; } catch {}
+        throw new Error(f);
+      }
+      const leser = r.body.getReader(); const dec = new TextDecoder();
+      while (true) {
+        const { done, value } = await leser.read();
+        if (done) break;
+        const ta = $('ergebnis'); const amEnde = ta.scrollTop + ta.clientHeight >= ta.scrollHeight - 30;
+        ta.value += dec.decode(value, { stream: true });
+        if (amEnde) ta.scrollTop = ta.scrollHeight;
+      }
+      if (!$('ergebnis').value.trim()) throw new Error('Das Modell hat keinen Text geliefert.');
+    } catch (e) {
+      $('meldung').textContent = e.name === 'AbortError' ? 'Abgebrochen.' : e.message;
+    } finally {
+      clearInterval(uhr); $('laeuft').textContent = '';
+      laeuft = false; abbruch = null; aktualisiere();
+    }
+  });
+  $('abbrechen').addEventListener('click', () => abbruch && abbruch.abort());
+
+  $('ergebnis').addEventListener('input', aktualisiere);
+
+  function exportText() {
+    const datum = new Date().toLocaleDateString('de-DE');
+    return `> Entwurf, erstellt mit KI-Unterstützung am ${datum} (Prototyp – nur Testdaten). Kein Ersatz für ärztliche Beurteilung.\n\n` +
+      $('ergebnis').value.trim() + '\n';
+  }
+  $('export').addEventListener('click', () => {
+    const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+    const name = `gutachten-entwurf-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.md`;
+    const url = URL.createObjectURL(new Blob([exportText()], { type: 'text/markdown;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('kopieren').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(exportText()); $('kopieren').textContent = 'Kopiert ✓'; }
+    catch { $('kopieren').textContent = 'Kopieren nicht möglich'; }
+    setTimeout(() => { $('kopieren').textContent = 'Kopieren'; }, 1500);
+  });
+
+  // Einfache Markdown-Vorschau (Überschriften, Listen, fett/kursiv, Absätze)
+  function inline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+  }
+  function markdownZuHtml(md) {
+    const aus = []; let liste = null, absatz = [];
+    const absatzEnde = () => { if (absatz.length) { aus.push('<p>' + absatz.map(inline).join('<br>') + '</p>'); absatz = []; } };
+    const listeEnde = () => { if (liste) { aus.push(`</${liste}>`); liste = null; } };
+    for (const zeile of md.split('\n')) {
+      let m;
+      if ((m = zeile.match(/^(#{1,6})\s+(.*)/))) { absatzEnde(); listeEnde(); const n = Math.min(m[1].length + 1, 6); aus.push(`<h${n}>${inline(m[2])}</h${n}>`); }
+      else if ((m = zeile.match(/^\s*[-*+]\s+(.*)/))) { absatzEnde(); if (liste !== 'ul') { listeEnde(); aus.push('<ul>'); liste = 'ul'; } aus.push(`<li>${inline(m[1])}</li>`); }
+      else if ((m = zeile.match(/^\s*\d+[.)]\s+(.*)/))) { absatzEnde(); if (liste !== 'ol') { listeEnde(); aus.push('<ol>'); liste = 'ol'; } aus.push(`<li>${inline(m[1])}</li>`); }
+      else if ((m = zeile.match(/^>\s?(.*)/))) { absatzEnde(); listeEnde(); aus.push(`<blockquote>${inline(m[1])}</blockquote>`); }
+      else if (!zeile.trim()) { absatzEnde(); listeEnde(); }
+      else { listeEnde(); absatz.push(zeile); }
+    }
+    absatzEnde(); listeEnde();
+    return aus.join('\n');
+  }
+  function zeigeReiter(welcher) {
+    const vorschau = welcher === 'vorschau';
+    $('reiterText').setAttribute('aria-pressed', String(!vorschau));
+    $('reiterVorschau').setAttribute('aria-pressed', String(vorschau));
+    $('ergebnis').hidden = vorschau; $('vorschau').hidden = !vorschau;
+    if (vorschau) $('vorschau').innerHTML = markdownZuHtml($('ergebnis').value);
+  }
+  $('reiterText').addEventListener('click', () => zeigeReiter('text'));
+  $('reiterVorschau').addEventListener('click', () => zeigeReiter('vorschau'));
+
+  pruefeStatus();
+</script>
+</body>
+</html>
