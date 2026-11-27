@@ -1,0 +1,47 @@
+{
+  "statistik": {
+    "modell": "qwen3.8:27b",
+    "server": "RunPod (über Tunnel)",
+    "numCtx": 65536,
+    "promptTokens": 1776,
+    "antwortTokens": 2066,
+    "sekunden": 25.3,
+    "abbruchGrund": "stop",
+    "denktextZeichen": 0,
+    "moeglicherweiseAbgeschnitten": false
+  },
+  "zusammenfassung": {
+    "abschnitteSoll": 13,
+    "abschnitteVorhanden": 13,
+    "werteGeprueft": 46,
+    "werteBelegt": 45,
+    "werteNichtGefunden": 1,
+    "werteAndereQuelle": 0,
+    "warnungen": 0,
+    "widersprueche": 1,
+    "auffaellig": true
+  },
+  "fehlendeAbschnitte": [],
+  "nichtGefunden": [
+    {
+      "art": "Datum",
+      "wert": "08.06.2026",
+      "zeile": 64,
+      "kontext": "- **Arbeitsunfähigkeit:** Ab Unfalltag (14.03.2026) bis 08.06.2026 (Wiederaufnahme der Arbeit am 09.06.2026) (Dok. 1, Dok. 2)",
+      "status": "nicht gefunden",
+      "inDoks": [],
+      "verweise": [
+        1,
+        2
+      ]
+    }
+  ],
+  "andereQuelle": [],
+  "platzhalter": {
+    "fehlt": 1,
+    "festlegung": 3,
+    "ergaenzen": 1
+  },
+  "warnungen": [],
+  "hinweis": "Automatische Prüfung im Programm. Sie findet nicht alle Fehler und ersetzt nicht die Kontrolle am Original."
+}

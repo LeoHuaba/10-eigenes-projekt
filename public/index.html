@@ -51,13 +51,25 @@
   .reiter { display: flex; gap: 6px; margin-bottom: 10px; }
   .reiter button[aria-pressed="true"] { border-color: var(--akzent); color: var(--akzent); font-weight: 600; }
   [hidden] { display: none !important; }
+  .ki-hinweis { display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 6px; font-size: .9rem; font-weight: 600;
+    background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-rand); }
+  .kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kennzahl { border: 1px solid var(--rand); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+  .kennzahl .wert { font-size: 1.4rem; font-weight: 700; }
+  .kennzahl .wert.gut { color: var(--ok); } .kennzahl .wert.schlecht { color: var(--fehler); }
+  .kennzahl .was { color: var(--leise); font-size: .9rem; }
+  .befundliste { margin: 6px 0 14px; padding-left: 20px; }
+  .befundliste li { margin-bottom: 6px; }
+  .befundliste .kontext { display: block; color: var(--leise); font-size: .9rem; }
+  .karte h3 { font-size: 1rem; margin: 14px 0 4px; }
+  .klein-text { color: var(--leise); font-size: .9rem; }
 </style>
 </head>
 <body>
 <div class="hinweis">Prototyp – nur Testdaten. Kein Ersatz für ärztliche Beurteilung.</div>
 <main>
   <h1>Gutachten-Assistent</h1>
-  <p class="unterzeile">Unfallchirurgie / Orthopädie · läuft vollständig lokal auf diesem Rechner</p>
+  <p class="unterzeile" id="unterzeile">Unfallchirurgie / Orthopädie</p>
 
   <section class="karte">
     <div class="status" id="status">Verbindung wird geprüft …</div>
@@ -80,6 +92,7 @@
 
   <section class="karte" id="ergebnisKarte" hidden>
     <h2>2. Gutachten-Entwurf prüfen und exportieren</h2>
+    <div class="ki-hinweis">KI-gestützter Entwurf – nicht geprüft. Jede Angabe am Original kontrollieren.</div>
     <div class="reiter">
       <button class="klein" id="reiterText" aria-pressed="true">Bearbeiten</button>
       <button class="klein" id="reiterVorschau" aria-pressed="false">Vorschau</button>
@@ -89,7 +102,14 @@
     <div class="knoepfe">
       <button class="haupt" id="export" disabled>Als .md herunterladen</button>
       <button id="kopieren" disabled>Kopieren</button>
+      <button id="pruefen" disabled>Entwurf erneut prüfen</button>
     </div>
+  </section>
+
+  <section class="karte" id="pruefKarte" hidden>
+    <h2>3. Automatischer Prüfbericht</h2>
+    <p class="klein-text" id="pruefHinweis"></p>
+    <div id="pruefInhalt"></div>
   </section>
 </main>
 
@@ -102,8 +122,11 @@
     try {
       const s = await (await fetch('/api/status')).json();
       modellOk = s.modellErreichbar; vorgabeOk = s.vorgabeAusgefuellt;
+      $('unterzeile').textContent = 'Unfallchirurgie / Orthopädie · ' + (s.server === 'dieser Mac'
+        ? 'Modell läuft vollständig lokal auf diesem Rechner'
+        : `Modell läuft auf einem gemieteten Server (${s.server}) – nur Testdaten verwenden`);
       $('status').innerHTML =
-        `Modell <strong>${esc(s.modell)}</strong>: ` +
+        `Modell <strong>${esc(s.modell)}</strong> auf ${esc(s.server || '')}: ` +
         (modellOk ? '<span class="ok">erreichbar</span>' : '<span class="nein">nicht erreichbar – läuft der Modell-Server?</span>') +
         ' · Gutachten-Vorgabe: ' +
         (vorgabeOk ? '<span class="ok">ausgefüllt</span>' : '<span class="nein">noch nicht ausgefüllt (gutachten-vorgabe.md)</span>');
@@ -123,6 +146,7 @@
     const hatText = $('ergebnis').value.trim().length > 0;
     $('export').disabled = laeuft || !hatText;
     $('kopieren').disabled = laeuft || !hatText;
+    $('pruefen').disabled = laeuft || !hatText || befunde.length === 0;
     $('dateiliste').innerHTML = befunde.map((b, i) =>
       `<li><span>${esc(b.name)}<span class="groesse">${(b.groesse / 1024).toFixed(1)} KB</span></span>` +
       `<button class="klein" data-entfernen="${i}" ${laeuft ? 'disabled' : ''}>Entfernen</button></li>`).join('');
@@ -159,7 +183,7 @@
     if ($('ergebnis').value.trim() && !confirm('Der bisherige Entwurf wird ersetzt. Fortfahren?')) return;
 
     laeuft = true; abbruch = new AbortController();
-    $('ergebnis').value = ''; $('ergebnisKarte').hidden = false; zeigeReiter('text');
+    $('ergebnis').value = ''; $('ergebnisKarte').hidden = false; $('pruefKarte').hidden = true; zeigeReiter('text');
     const start = Date.now();
     const uhr = setInterval(() => { $('laeuft').textContent = `Gutachten wird erstellt … ${Math.round((Date.now() - start) / 1000)} s`; }, 500);
     aktualisiere();
@@ -182,6 +206,7 @@
         if (amEnde) ta.scrollTop = ta.scrollHeight;
       }
       if (!$('ergebnis').value.trim()) throw new Error('Das Modell hat keinen Text geliefert.');
+      await pruefeEntwurf();
     } catch (e) {
       $('meldung').textContent = e.name === 'AbortError' ? 'Abgebrochen.' : e.message;
     } finally {
@@ -190,6 +215,64 @@
     }
   });
   $('abbrechen').addEventListener('click', () => abbruch && abbruch.abort());
+
+  // Prüfung im Programm: Zahlen, Daten, Codes und Neutral-Null-Werte werden wörtlich in den Akten gesucht.
+  async function pruefeEntwurf() {
+    $('pruefKarte').hidden = false;
+    $('pruefInhalt').innerHTML = '<p class="laeuft">Entwurf wird geprüft …</p>';
+    try {
+      const r = await fetch('/api/pruefen', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entwurf: $('ergebnis').value, befunde: befunde.map(({ name, text }) => ({ name, text })) }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.fehler || 'Die Prüfung ist fehlgeschlagen.');
+      zeigeBericht(d);
+    } catch (e) {
+      $('pruefInhalt').innerHTML = `<p class="meldung">${esc(e.message)}</p>`;
+    }
+  }
+
+  function kennzahl(wert, was, gut) {
+    return `<div class="kennzahl"><div class="wert ${gut ? 'gut' : 'schlecht'}">${esc(wert)}</div><div class="was">${esc(was)}</div></div>`;
+  }
+
+  function werteListe(titel, liste, erklaerung) {
+    if (!liste.length) return '';
+    return `<h3>${esc(titel)}</h3><p class="klein-text">${esc(erklaerung)}</p><ul class="befundliste">` +
+      liste.map((w) => `<li><strong>${esc(w.art)} „${esc(w.wert)}“</strong> – Zeile ${w.zeile}` +
+        (w.inDoks && w.inDoks.length ? ` (steht in Dok. ${w.inDoks.join(', ')})` : '') +
+        `<span class="kontext">${esc(w.kontext)}</span></li>`).join('') + '</ul>';
+  }
+
+  function zeigeBericht(b) {
+    const z = b.zusammenfassung;
+    $('pruefHinweis').textContent = b.hinweis;
+    let html = '<div class="kennzahlen">' +
+      kennzahl(`${z.abschnitteVorhanden}/${z.abschnitteSoll}`, 'Abschnitte vorhanden', z.abschnitteVorhanden === z.abschnitteSoll) +
+      kennzahl(`${z.werteBelegt}/${z.werteGeprueft}`, 'Werte in den Akten belegt', z.werteNichtGefunden + z.werteAndereQuelle === 0) +
+      kennzahl(String(z.werteNichtGefunden), 'Werte nicht in den Akten', z.werteNichtGefunden === 0) +
+      kennzahl(String(z.warnungen), 'Warnungen', z.warnungen === 0) +
+      '</div>';
+    html += `<p class="klein-text">Platzhalter: ${b.platzhalter.fehlt}× [fehlt in den Unterlagen] · ` +
+      `${b.platzhalter.festlegung}× [gutachterliche Festlegung erforderlich] · ${b.platzhalter.ergaenzen}× [vom Gutachter zu ergänzen] · ` +
+      `${z.widersprueche}× „Widerspruch:“</p>`;
+    if (b.warnungen.length) {
+      html += '<h3>Warnungen</h3><ul class="befundliste">' + b.warnungen.map((w) => `<li>${esc(w)}</li>`).join('') + '</ul>';
+    }
+    if (b.fehlendeAbschnitte.length) {
+      html += '<h3>Fehlende Abschnitte</h3><ul class="befundliste">' +
+        b.fehlendeAbschnitte.map((a) => `<li>${a.nr}. ${esc(a.titel)}</li>`).join('') + '</ul>';
+    }
+    html += werteListe('Nicht in den Akten gefunden', b.nichtGefunden,
+      'Diese Werte stehen so in keinem Dokument – möglicherweise erfunden, umgerechnet oder abgeschrieben mit Fehler.');
+    html += werteListe('Steht in einem anderen Dokument als angegeben', b.andereQuelle,
+      'Der Wert steht in den Akten, aber nicht in dem Dokument, auf das die Zeile verweist.');
+    if (!z.auffaellig) html += '<p><strong>Keine Auffälligkeiten gefunden.</strong> Trotzdem jede Angabe am Original prüfen.</p>';
+    $('pruefInhalt').innerHTML = html;
+  }
+
+  $('pruefen').addEventListener('click', pruefeEntwurf);
 
   $('ergebnis').addEventListener('input', aktualisiere);
 

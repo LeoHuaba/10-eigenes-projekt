@@ -4,7 +4,7 @@ Dieser Ordner ist absichtlich leer. Legt hier eure Testdaten ab und tragt jede Q
 
 | Datei oder Ordner | Inhalt | Herkunft und Lizenz |
 |---|---|---|
-| [z. B. testfaelle/] | [Was ist drin?] | [Quelle, Link, Lizenz] |
+| `fall-01/` | Fiktiver Fall distale Radiusfraktur rechts: Erstbericht (01) und OP-/Verlaufsbericht (02) | Vom Team frei erfunden (synthetisch), keine echten Personen; im Repo seit Commit 7c93d57 |
 
 ## Regeln
 - Nur öffentliche, offen lizenzierte oder selbst erfundene Daten. Niemals echte Patientendaten.

@@ -1,0 +1,53 @@
+{
+  "statistik": {
+    "modell": "qwen3.8:27b",
+    "server": "RunPod (über Tunnel)",
+    "numCtx": 65536,
+    "promptTokens": 1776,
+    "antwortTokens": 1755,
+    "sekunden": 21.6,
+    "abbruchGrund": "stop",
+    "denktextZeichen": 0,
+    "moeglicherweiseAbgeschnitten": false
+  },
+  "zusammenfassung": {
+    "abschnitteSoll": 13,
+    "abschnitteVorhanden": 13,
+    "werteGeprueft": 42,
+    "werteBelegt": 40,
+    "werteNichtGefunden": 2,
+    "werteAndereQuelle": 0,
+    "warnungen": 0,
+    "widersprueche": 0,
+    "auffaellig": true
+  },
+  "fehlendeAbschnitte": [],
+  "nichtGefunden": [
+    {
+      "art": "Datum",
+      "wert": "08.06.2026",
+      "zeile": 69,
+      "kontext": "*   **Arbeitsunfähigkeit:** Ab Unfalltag (14.03.2026) bis 08.06.2026 (Wiederaufnahme der Arbeit am 09.06.2026).",
+      "status": "nicht gefunden",
+      "inDoks": [],
+      "verweise": []
+    },
+    {
+      "art": "Zahl",
+      "wert": "5",
+      "zeile": 77,
+      "kontext": "*   Speichen-/Ellenwärtsführung: rechts 20-0-30 vs. links 25-0-40 (Defizit von 5 Grad in der Radiärflexion und 10 Grad in der Ulnárflexion).",
+      "status": "nicht gefunden",
+      "inDoks": [],
+      "verweise": []
+    }
+  ],
+  "andereQuelle": [],
+  "platzhalter": {
+    "fehlt": 3,
+    "festlegung": 2,
+    "ergaenzen": 1
+  },
+  "warnungen": [],
+  "hinweis": "Automatische Prüfung im Programm. Sie findet nicht alle Fehler und ersetzt nicht die Kontrolle am Original."
+}

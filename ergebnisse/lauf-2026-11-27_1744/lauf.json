@@ -1,0 +1,13 @@
+{
+  "datum": "2026-11-27T16:44:36.485Z",
+  "modell": "qwen3.8:27b",
+  "server": "RunPod (über Tunnel)",
+  "kontextfenster": 65536,
+  "temperatur": "Modellstandard",
+  "zusatzregelnA6": false,
+  "promptStand": "5c9c9da00910",
+  "wiederholungen": 3,
+  "faelle": [
+    "fall-01"
+  ]
+}
