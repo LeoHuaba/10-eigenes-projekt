@@ -72,6 +72,7 @@ Mitschnitt der Rohantwort von Ollama (Lauf 3b) und direkte Wiederholungen dersel
 | Echte Fehler | ICD-Code „M19.0“ (2×) ohne Quelle in den Akten; Reha-Bericht falsch datiert („25.03.2026“ statt 30.03.2026) |
 | Fehlalarme | 7× Diktat-Schreibweise (25.11.2026, 60-0-30, 95-0-30) |
 | Preis dafür | deutlich knapper: Widerspruchsliste nur mit Hergang, Händigkeit und Bewegungsverlauf (Unfallzeit, Sturzhöhe, Vorerkrankung, übersehene Luxation fehlen); Antworten auf die Beweisfragen kurz |
+| Word-Datei | [`lauf4-entwurf.docx`](lauf4-entwurf.docx) – derselbe Entwurf, erzeugt mit der Word-Ausgabe der Vollversion (`word.js`, wie der Word-Knopf der App), mit KI-Hinweis am Anfang |
 
 ## Was gut funktioniert hat
 
