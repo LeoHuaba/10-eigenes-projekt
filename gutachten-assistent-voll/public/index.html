@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutachten-Assistent (lokal)</title>
+<style>
+  :root { --blau:#1f4e79; --grau:#f3f5f7; --rand:#d0d7de; --gruen:#1a7f37; --rot:#b42318; --gelb:#9a6700; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1f2328; background:#fff; line-height:1.5; }
+  .hinweis { position: sticky; top:0; z-index:10; background:#fff4ce; border-bottom:1px solid #e6c96b; padding:10px 16px; font-weight:600; text-align:center; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 4px; color: var(--blau); }
+  .unter { margin: 0 0 16px; color:#57606a; }
+  .status { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .chip { padding:6px 12px; border-radius:999px; font-size:.95rem; border:1px solid var(--rand); background:var(--grau); }
+  .chip.ok { background:#dafbe1; border-color:#8fd19e; color:var(--gruen); }
+  .chip.nein { background:#ffebe9; border-color:#f5a7a0; color:var(--rot); }
+  .ablage { border:2px dashed var(--rand); border-radius:12px; padding:28px 16px; text-align:center; background:var(--grau); cursor:pointer; }
+  .ablage.aktiv { border-color: var(--blau); background:#e8f0fa; }
+  .dateien { list-style:none; padding:0; margin:12px 0; }
+  .dateien li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--rand); border-radius:8px; margin-bottom:6px; }
+  .dateien button { min-height:36px; background:#fff; color:var(--rot); border:1px solid var(--rand); }
+  button { min-height:60px; padding:0 20px; font-size:1rem; font-weight:600; border-radius:10px; border:none; cursor:pointer; background:var(--blau); color:#fff; }
+  button.zweit { background:#fff; color:var(--blau); border:2px solid var(--blau); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .leiste { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; align-items:center; }
+  .meldung { padding:12px 14px; border-radius:8px; margin:12px 0; display:none; }
+  .meldung.fehler { display:block; background:#ffebe9; color:var(--rot); border:1px solid #f5a7a0; }
+  .meldung.info { display:block; background:#ddf4ff; color:#0a3069; border:1px solid #9cd1ff; }
+  textarea { width:100%; min-height:480px; font-family: ui-monospace, Consolas, monospace; font-size:.92rem; padding:12px; border:1px solid var(--rand); border-radius:8px; }
+  .vorschau { border:1px solid var(--rand); border-radius:8px; padding:8px 20px; min-height:480px; display:none; }
+  .vorschau table { border-collapse:collapse; margin:8px 0; }
+  .vorschau th, .vorschau td { border:1px solid var(--rand); padding:4px 8px; text-align:left; }
+  .vorschau h1 { font-size:1.3rem; } .vorschau h2 { font-size:1.1rem; color:var(--blau); }
+  .uhr { color:#57606a; font-variant-numeric: tabular-nums; }
+  .dateien li { flex-wrap:wrap; }
+  .dateien .info { flex:1; min-width:200px; }
+  .dateien .art { font-size:.8rem; padding:2px 8px; border-radius:999px; background:var(--grau); border:1px solid var(--rand); margin-right:6px; }
+  .dateien .zustand { font-size:.9rem; color:#57606a; }
+  .dateien .zustand.fehler { color:var(--rot); }
+  .dateien .knoepfe { display:flex; gap:6px; }
+  .dateien .knoepfe button.ansehen { color:var(--blau); }
+  .dateien textarea { min-height:180px; flex-basis:100%; margin-top:8px; }
+  .vorschau p { text-align: justify; }
+  .pruef { flex-basis:100%; margin-top:10px; padding:12px; border:1px solid var(--rand); border-radius:8px; background:#fbfcfd; }
+  .pruef label { font-weight:600; display:block; margin:8px 0 4px; }
+  .pruef input.u-datum { min-height:40px; font-size:1rem; padding:0 10px; border:1px solid var(--rand); border-radius:8px; width:150px; }
+  .pruef textarea { min-height:160px; }
+  .pruef .leiste { margin:8px 0; }
+  .dateien .pruef button { min-height:44px; color:var(--blau); }
+  .dateien .pruef button.u-uebernehmen { background:var(--blau); color:#fff; border:none; }
+  .dateien .pruef button:disabled { opacity:.45; }
+  .wahl { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  .wahl select { min-height:44px; font-size:1rem; padding:0 10px; border:1px solid var(--rand); border-radius:8px; max-width:100%; }
+.pruefbericht { margin-top: 12px; padding: 12px 14px; border: 1px solid #d0d7de; border-radius: 8px; background: #fafbfc; }
+.pruefbericht h3 { margin: 0 0 8px; font-size: 1rem; }
+.p-kennzahlen { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.p-kennzahl { padding: 6px 10px; border-radius: 6px; min-width: 120px; display: flex; flex-direction: column; font-size: .85rem; }
+.p-kennzahl strong { font-size: 1.1rem; }
+.p-kennzahl.gut { background: #e6f4ea; } .p-kennzahl.schlecht { background: #fdecea; }
+.pruefbericht details { margin: 4px 0; } .pruefbericht li { font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="hinweis">Prototyp – nur Testdaten. Kein Ersatz für ärztliche Beurteilung.</div>
+<main>
+  <h1>Gutachten-Assistent</h1>
+  <p class="unter">Erstellt aus Befunden, Arztbriefen, OP-Berichten und der Aufnahme des Arzt-Patienten-Gesprächs einen Entwurf für ein orthopädisch-unfallchirurgisches Gutachten zur Überarbeitung durch die Ärztin oder den Arzt. Das Modell läuft lokal, es verlassen keine Daten diesen Rechner.</p>
+
+  <div class="status">
+    <span id="stModell" class="chip">Modell: wird geprüft …</span>
+    <span id="stStt" class="chip">Spracherkennung: wird geprüft …</span>
+    <span id="stVorgabe" class="chip">Gutachten-Vorgabe: wird geprüft …</span>
+    <span id="stKontext" class="chip" hidden></span>
+    <span id="stReferenz" class="chip" hidden></span>
+    <button id="btnPruefen" class="zweit" style="min-height:36px">Erneut prüfen</button>
+  </div>
+
+  <div id="ablage" class="ablage" tabindex="0">
+    <strong>Dateien hierher ziehen</strong><br>Befunde, Arztbriefe, OP-Berichte als .md, .txt oder .pdf (auch gescannt) · Gesprächsaufnahmen als Audio (.mp3, .wav, .m4a, .ogg, .webm, .flac)<br>oder klicken, um Dateien auszuwählen
+    <input id="dateiwahl" type="file" accept=".md,.txt,.pdf,application/pdf,text/markdown,text/plain,audio/*,.m4a,.mp3,.wav,.ogg,.opus,.webm,.flac" multiple hidden>
+  </div>
+  <div class="leiste" style="margin-top:10px"><button id="btnEinfuegen" class="zweit" style="min-height:44px">Untersuchung ohne Audio: Transkript einfügen</button></div>
+  <ul id="liste" class="dateien"></ul>
+
+  <div class="wahl">
+    <label for="vorgabe"><strong>Vorgabe für das Modell:</strong></label>
+    <select id="vorgabe"></select>
+  </div>
+  <div class="wahl">
+    <label for="region"><strong>Körperregion:</strong></label>
+    <select id="region"><option value="">keine Auswahl (keine Regionsmodule)</option></select>
+    <label for="rechtsgebiet"><strong>Orientierungswerte:</strong></label>
+    <select id="rechtsgebiet"><option value="">keine (Rechtsgebiet unklar)</option></select>
+  </div>
+  <div class="wahl"><span id="regionInfo" class="zustand"></span></div>
+  <div class="wahl">
+    <label><input type="checkbox" id="mitReferenz" checked> <strong>Fachliteratur als Referenz einbeziehen</strong></label>
+    <span id="referenzInfo" class="zustand"></span>
+    <button id="btnReferenz" class="zweit" style="min-height:36px" hidden>Fachliteratur erneut vorbereiten</button>
+  </div>
+  <div id="stellen" class="meldung info" style="display:none"></div>
+  <div class="leiste">
+    <button id="btnStart" disabled>Gutachten erstellen</button>
+    <button id="btnStopp" class="zweit" hidden>Abbrechen</button>
+    <span id="uhr" class="uhr"></span>
+  </div>
+  <div id="meldung" class="meldung"></div>
+  <div id="pruefbericht" class="pruefbericht" hidden></div>
+
+  <div class="leiste">
+    <button id="btnWord" disabled>Als Word herunterladen</button>
+    <button id="btnAnsicht" class="zweit" disabled>Vorschau</button>
+    <button id="btnLaden" class="zweit" disabled>Als .md herunterladen</button>
+    <button id="btnKopieren" class="zweit" disabled>Kopieren</button>
+  </div>
+  <textarea id="text" placeholder="Hier erscheint der Gutachten-Entwurf. Er kann direkt bearbeitet werden."></textarea>
+  <div id="vorschau" class="vorschau"></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let dateien = [];          // { name, text, art: 'text' | 'audio', zustand: 'bereit' | 'laeuft' | 'fehler', fehler, offen }
+const AUDIO = ['mp3', 'wav', 'm4a', 'ogg', 'oga', 'opus', 'webm', 'flac', 'mp4', 'aac'];
+const TEXT = ['md', 'txt'];
+const endung = (n) => (n.split('.').pop() || '').toLowerCase();
+let laeuft = null;         // AbortController
+let uhrTimer = null;
+let statusOk = { modell: false, vorgabe: false, stt: false };
+let vorgaben = [];
+let referenzTimer = null;
+let regionen = [];
+function zeigeRegionen(liste, rechtsgebiete) {
+  regionen = liste;
+  const sel = $('region');
+  if (sel.options.length <= 1) {
+    liste.forEach((r) => { const o = document.createElement('option'); o.value = r.kuerzel; o.textContent = r.name; sel.append(o); });
+    Object.entries(rechtsgebiete).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v; $('rechtsgebiet').append(o); });
+  }
+  zeigeRegionInfo();
+}
+function zeigeRegionInfo() {
+  const r = regionen.find((x) => x.kuerzel === $('region').value);
+  const rg = $('rechtsgebiet').value;
+  if (!r) { $('regionInfo').textContent = regionen.length ? 'Ohne Körperregion werden keine Regionsmodule geladen – dann ist kein Zahlenvorschlag (MdE/Invalidität/GdB) möglich.' : '(keine Regionsmodule im Ordner literatur/regionen/)'; return; }
+  const teile = [];
+  if (r.teile.messregeln) teile.push(r.teile.messregeln);
+  if (rg && r.teile[rg]) teile.push(r.teile[rg]);
+  else if (rg) teile.push({ titel: 'für diese Region keine Orientierungswerte vorhanden', token: 0 });
+  const summe = teile.reduce((a, t) => a + t.token, 0);
+  $('regionInfo').textContent = `Wird geladen: ${teile.map((t) => t.titel).join(' + ')} (ca. ${summe.toLocaleString('de-DE')} Token)`;
+}
+const zustandReferenzBereit = () => !$('stReferenz').hidden;
+function zeigeReferenz(r) {
+  const chip = $('stReferenz');
+  if (!r || r.zustand === 'aus') {
+    chip.hidden = true;
+    $('mitReferenz').checked = false; $('mitReferenz').disabled = true;
+    $('referenzInfo').textContent = '(keine Fachliteratur im Ordner referenz/)';
+    return;
+  }
+  chip.hidden = false;
+  $('mitReferenz').disabled = false;
+  $('btnReferenz').hidden = r.zustand !== 'fehler';
+  if (r.zustand === 'bereit') {
+    chip.className = 'chip ok';
+    chip.textContent = `✓ Fachliteratur bereit (${r.abschnitte.toLocaleString('de-DE')} Abschnitte)`;
+    $('referenzInfo').textContent = r.quellen.join('; ');
+  } else if (r.zustand === 'laedt') {
+    chip.className = 'chip';
+    chip.textContent = `Fachliteratur wird vorbereitet … ${r.fortschritt} %`;
+    $('referenzInfo').textContent = 'Einmalig beim ersten Start, danach sofort bereit.';
+    clearTimeout(referenzTimer);
+    referenzTimer = setTimeout(() => fetch('/api/status').then((x) => x.json()).then((s) => zeigeReferenz(s.referenz)).catch(() => {}), 3000);
+  } else {
+    chip.className = 'chip nein';
+    chip.textContent = '✗ Fachliteratur nicht bereit';
+    $('referenzInfo').textContent = r.fehler || '';
+  }
+}
+function zeigeVorgabeStatus() {
+  const v = vorgaben.find((x) => x.datei === $('vorgabe').value);
+  statusOk.vorgabe = !!(v && v.ausgefuellt);
+  $('stVorgabe').className = 'chip ' + (statusOk.vorgabe ? 'ok' : 'nein');
+  $('stVorgabe').textContent = !v ? '✗ Keine Vorgabe im Ordner grundlagen/ gefunden'
+    : (v.ausgefuellt ? '✓ Vorgabe bereit: ' + v.datei : '✗ Vorgabe noch nicht ausgefüllt: ' + v.datei);
+}
+
+function meldung(text, art) {
+  const m = $('meldung');
+  m.textContent = text || '';
+  m.className = 'meldung' + (text ? ' ' + art : '');
+}
+
+async function pruefeStatus() {
+  $('stModell').className = 'chip'; $('stModell').textContent = 'Modell: wird geprüft …';
+  try {
+    const s = await fetch('/api/status').then((r) => r.json());
+    statusOk = { modell: s.modellErreichbar, vorgabe: s.vorgabeAusgefuellt, stt: s.sttErreichbar };
+    $('stStt').className = 'chip ' + (s.sttErreichbar ? 'ok' : 'nein');
+    $('stStt').textContent = !s.sttModell ? '✗ Spracherkennung nicht eingerichtet (STT_MODEL in .env)'
+      : (s.sttErreichbar ? '✓ Spracherkennung erreichbar: ' : '✗ Spracherkennung nicht erreichbar: ') + s.sttModell;
+    $('stModell').className = 'chip ' + (s.modellErreichbar ? 'ok' : 'nein');
+    $('stModell').textContent = (s.modellErreichbar ? '✓ Modell erreichbar: ' : '✗ Modell nicht erreichbar: ') + s.modell;
+    const k = $('stKontext');
+    k.hidden = !s.modellErreichbar;
+    k.className = 'chip ' + (s.kontext ? (s.kontext >= 32768 ? 'ok' : 'nein') : '');
+    k.textContent = s.kontext
+      ? `${s.kontext >= 32768 ? '✓' : '⚠'} Kontextlänge: ${s.kontext.toLocaleString('de-DE')} Token${s.kontext < 32768 ? ' (empfohlen: mind. 32.768)' : ''}`
+      : 'Kontextlänge: unbekannt (Modell noch nicht geladen?)';
+    zeigeReferenz(s.referenz);
+    zeigeRegionen(s.regionen || [], s.rechtsgebiete || {});
+    vorgaben = s.vorgaben || [];
+    const sel = $('vorgabe');
+    const bisher = sel.value || s.vorgabeStandard;
+    sel.innerHTML = '';
+    vorgaben.forEach((v) => {
+      const o = document.createElement('option');
+      o.value = v.datei;
+      o.textContent = v.titel + (v.datei === s.vorgabeStandard ? ' – Standard' : '');
+      sel.append(o);
+    });
+    if (vorgaben.some((v) => v.datei === bisher)) sel.value = bisher;
+    zeigeVorgabeStatus();
+  } catch {
+    statusOk = { modell: false, vorgabe: false };
+    $('stModell').className = 'chip nein'; $('stModell').textContent = '✗ App-Server nicht erreichbar';
+  }
+  aktualisiere();
+}
+
+// Gleiche Regeln wie untersuchung.js auf dem Server
+function untersuchungsDatum(lastModifiedMs, jetzt = new Date()) {
+  const fmt = (d) => d.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const ms = Number(lastModifiedMs);
+  return Number.isFinite(ms) && ms > 0 && ms <= jetzt.getTime() ? fmt(new Date(ms)) : fmt(jetzt);
+}
+const dokumentName = (datum) => `Aktuelle Untersuchung vom ${datum} (Diktat, ärztlich geprüft)`;
+let naechsteId = 1;
+function neueUntersuchung(datei) {
+  return {
+    id: naechsteId++, art: 'untersuchung', name: 'Aktuelle Untersuchung (noch nicht übernommen)',
+    dateiname: datei ? datei.name : '', datei, datum: untersuchungsDatum(datei ? datei.lastModified : undefined),
+    transkript: '', struktur: '', text: '', zustand: datei ? 'laeuft' : 'pruefen', offen: true,
+  };
+}
+
+// Prüfbereich einer Untersuchung: Datum, Transkript, Strukturieren, Ergebnis, Übernehmen
+function pruefBereich(d) {
+  const box = document.createElement('div');
+  box.className = 'pruef';
+  box.dataset.uid = d.id;
+  const feld = (beschriftung, el) => { const l = document.createElement('label'); l.textContent = beschriftung; box.append(l, el); return el; };
+  const datum = document.createElement('input');
+  datum.className = 'u-datum'; datum.value = d.datum;
+  datum.oninput = () => { d.datum = datum.value.trim(); wiederPruefen(d); };
+  feld('Untersuchungsdatum', datum);
+  const transkript = document.createElement('textarea');
+  transkript.className = 'u-transkript'; transkript.value = d.transkript;
+  transkript.placeholder = 'Transkript der Aufnahme – oder hier das Diktat (z. B. aus Bionic) einfügen';
+  transkript.oninput = () => { d.transkript = transkript.value; wiederPruefen(d); aktualisiereKnoepfe(d, box); };
+  feld(d.datei ? 'Transkript (Spracherkennung, bitte prüfen)' : 'Transkript einfügen', transkript);
+  const leiste1 = document.createElement('div'); leiste1.className = 'leiste';
+  const strukturieren = document.createElement('button');
+  strukturieren.className = 'u-strukturieren zweit'; strukturieren.textContent = d.struktur ? 'Erneut strukturieren' : 'Strukturieren';
+  strukturieren.onclick = () => strukturiere(d, box);
+  leiste1.append(strukturieren); box.append(leiste1);
+  const struktur = document.createElement('textarea');
+  struktur.className = 'u-struktur'; struktur.value = d.struktur;
+  struktur.placeholder = 'Hier erscheint die strukturierte Untersuchung. Bitte prüfen und korrigieren.';
+  struktur.oninput = () => { d.struktur = struktur.value; d.unvollstaendig = false; wiederPruefen(d); aktualisiereKnoepfe(d, box); };
+  feld('Strukturierte Untersuchung (prüfen und korrigieren)', struktur);
+  const hinweis = document.createElement('div'); hinweis.className = 'zustand u-hinweis'; box.append(hinweis);
+  const leiste2 = document.createElement('div'); leiste2.className = 'leiste';
+  const uebernehmen = document.createElement('button');
+  uebernehmen.className = 'u-uebernehmen'; uebernehmen.textContent = 'Übernehmen';
+  uebernehmen.onclick = () => {
+    d.name = dokumentName(d.datum); d.text = d.struktur; d.zustand = 'bereit'; d.offen = false; aktualisiere();
+  };
+  leiste2.append(uebernehmen); box.append(leiste2);
+  aktualisiereKnoepfe(d, box);
+  return box;
+}
+// Eine schon übernommene Untersuchung wurde geändert: erst nach erneutem „Übernehmen“ zählt sie wieder
+function wiederPruefen(d) {
+  if (d.zustand !== 'bereit') return;
+  d.zustand = 'pruefen';
+  aktualisiereStart();
+}
+function aktualisiereKnoepfe(d, box) {
+  box.querySelector('.u-strukturieren').disabled = !!d.strukturLaeuft || !d.transkript.trim();
+  box.querySelector('.u-uebernehmen').disabled = !!d.strukturLaeuft || !d.struktur.trim() || !!d.unvollstaendig;
+  box.querySelector('.u-hinweis').textContent = d.strukturLaeuft ? (d.phase || 'Wird strukturiert …')
+    : d.unvollstaendig ? (d.unvollstaendigGrund || 'Unvollständig – bitte prüfen und ergänzen oder erneut strukturieren.')
+    : (d.fehler || '');
+}
+
+async function strukturiere(d, box) {
+  // Die Liste kann sich während des Laufs neu aufbauen: immer den aktuell sichtbaren Prüfbereich verwenden
+  const aktBox = () => document.querySelector(`.pruef[data-uid="${d.id}"]`) || box;
+  const zeige = () => { const bx = aktBox(); bx.querySelector('.u-struktur').value = d.struktur; aktualisiereKnoepfe(d, bx); };
+  wiederPruefen(d);
+  d.strukturLaeuft = true; d.unvollstaendig = false; d.unvollstaendigGrund = ''; d.fehler = ''; d.struktur = '';
+  const start = Date.now();
+  d.phase = 'Wird strukturiert …';
+  zeige();
+  const uhr = setInterval(() => { aktBox().querySelector('.u-hinweis').textContent = `${d.phase} ${Math.round((Date.now() - start) / 1000)} s`; }, 1000);
+  let ende = null;
+  try {
+    const r = await fetch('/api/strukturieren', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ transkript: d.transkript, datum: d.datum }),
+    });
+    if (!r.ok) { let t = 'Strukturieren fehlgeschlagen.'; try { t = (await r.json()).fehler || t; } catch {} throw new Error(t); }
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let puffer = '';
+    const verarbeite = (z) => {
+      if (!z.trim()) return; let e; try { e = JSON.parse(z); } catch { return; }
+      if (e.art === 'denkt') d.phase = 'Modell überlegt …';
+      else if (e.art === 'text') { d.phase = 'Modell schreibt …'; d.struktur += e.d; aktBox().querySelector('.u-struktur').value = d.struktur; }
+      else if (e.art === 'fehler') d.fehler = e.text;
+      else if (e.art === 'ende') ende = e;
+    };
+    for (;;) { const { value, done } = await reader.read(); if (done) break; puffer += dec.decode(value, { stream: true }); const z = puffer.split('\n'); puffer = z.pop(); z.forEach(verarbeite); }
+    verarbeite(puffer);
+  } catch (e) {
+    d.fehler = e.message === 'Failed to fetch' ? 'Verbindung zum App-Server unterbrochen.' : e.message;
+  } finally {
+    clearInterval(uhr);
+    d.strukturLaeuft = false;
+    // Nur ein regulär beendeter Lauf ohne Fehler darf ohne weitere Prüfung übernommen werden
+    if (!ende || ende.grund !== 'stop' || d.fehler) {
+      d.unvollstaendig = !!d.struktur.trim();
+      d.unvollstaendigGrund = (d.fehler ? d.fehler + ' ' : '') + (ende && ende.grund === 'length'
+        ? 'Unvollständig (Kontextlänge erschöpft) – bitte prüfen und ergänzen oder erneut strukturieren.'
+        : 'Die Antwort des Modells ist unvollständig (Abbruch) – bitte prüfen und ergänzen oder erneut strukturieren.');
+      if (!d.unvollstaendig) d.fehler = d.unvollstaendigGrund;
+    }
+    zeige();
+    aktBox().querySelector('.u-strukturieren').textContent = 'Erneut strukturieren';
+  }
+}
+
+function aktualisiere() {
+  const liste = $('liste');
+  liste.innerHTML = '';
+  dateien.forEach((d, i) => {
+    const li = document.createElement('li');
+    const info = document.createElement('div');
+    info.className = 'info';
+    const art = document.createElement('span');
+    art.className = 'art';
+    art.textContent = d.art === 'untersuchung' ? 'Untersuchung' : d.art === 'audio' ? 'Gespräch' : d.art === 'pdf' ? 'PDF' : 'Dokument';
+    const name = document.createElement('span');
+    name.textContent = `Dok. ${i + 1}: ${d.name}`;
+    const zustand = document.createElement('div');
+    zustand.className = 'zustand' + (d.zustand === 'fehler' ? ' fehler' : '');
+    if (d.art === 'pdf' && d.zustand !== 'bereit') zustand.textContent = d.fehler || d.phase || '';
+    else if (d.zustand === 'laeuft') zustand.textContent = 'Wird transkribiert … ' + (d.start ? Math.round((Date.now() - d.start) / 1000) + ' s' : '');
+    else if (d.zustand === 'fehler') zustand.textContent = d.fehler;
+    else if (d.art === 'untersuchung' && d.zustand === 'pruefen') zustand.textContent = d.fehler || 'Bitte strukturieren, prüfen und übernehmen.';
+    else if (d.art === 'untersuchung') zustand.textContent = 'Übernommen.';
+    else if (d.art === 'audio') zustand.textContent = `Transkript fertig (${d.text.length} Zeichen) – bitte prüfen`;
+    info.append(art, name, zustand);
+
+    const knoepfe = document.createElement('div');
+    knoepfe.className = 'knoepfe';
+    if (d.art === 'untersuchung' && d.zustand === 'bereit') {
+      const bearbeiten = document.createElement('button');
+      bearbeiten.className = 'ansehen u-bearbeiten';
+      bearbeiten.textContent = d.offen ? 'Schließen' : 'Bearbeiten';
+      bearbeiten.onclick = () => { d.offen = !d.offen; aktualisiere(); };
+      knoepfe.append(bearbeiten);
+    } else if (d.zustand === 'bereit') {
+      const ansehen = document.createElement('button');
+      ansehen.className = 'ansehen';
+      ansehen.textContent = d.offen ? 'Schließen' : (d.art === 'audio' ? 'Transkript ansehen' : 'Ansehen');
+      ansehen.onclick = () => { d.offen = !d.offen; aktualisiere(); };
+      knoepfe.append(ansehen);
+    }
+    if (d.zustand === 'fehler' && d.datei) {
+      const nochmal = document.createElement('button');
+      nochmal.className = 'ansehen';
+      nochmal.textContent = 'Erneut versuchen';
+      nochmal.onclick = () => transkribiere(d);
+      knoepfe.append(nochmal);
+    }
+    const weg = document.createElement('button');
+    weg.textContent = 'Entfernen';
+    weg.disabled = !!laeuft;
+    weg.onclick = () => { if (d.abbruch) d.abbruch.abort(); dateien.splice(i, 1); aktualisiere(); };
+    knoepfe.append(weg);
+    li.append(info, knoepfe);
+
+    if (d.art === 'untersuchung' && d.offen && d.zustand !== 'laeuft') {
+      li.append(pruefBereich(d));
+    } else if (d.art === 'pdf' && d.zustand !== 'bereit') {
+      li.append(pdfBereich(d));
+    } else if (d.offen && d.zustand === 'bereit') {
+      const ta = document.createElement('textarea');
+      ta.value = d.text;
+      ta.oninput = () => { d.text = ta.value; };
+      li.append(ta);
+    }
+    liste.append(li);
+  });
+  aktualisiereStart();
+}
+
+// Knöpfe und Sperren außerhalb der Dokumentliste (ohne die Liste neu aufzubauen)
+function aktualisiereStart() {
+  const bereit = dateien.filter((d) => d.zustand === 'bereit');
+  const transkribiertNoch = dateien.some((d) => d.zustand === 'laeuft');
+  const ungeprueft = dateien.some((d) => (d.art === 'untersuchung' || d.art === 'pdf') && (d.zustand === 'pruefen' || (d.art === 'pdf' && d.zustand === 'laeuft')));
+  $('btnStart').disabled = !!laeuft || bereit.length === 0 || transkribiertNoch || ungeprueft;
+  $('btnStart').textContent = transkribiertNoch ? 'Warte auf Transkription …'
+    : ungeprueft ? 'Erst Untersuchung/PDF prüfen und übernehmen' : 'Gutachten erstellen';
+  const hatText = $('text').value.trim().length > 0;
+  $('btnAnsicht').disabled = !hatText;
+  $('btnLaden').disabled = !hatText || !!laeuft;
+  $('btnWord').disabled = !hatText || !!laeuft;
+  $('btnKopieren').disabled = !hatText || !!laeuft;
+  $('vorgabe').disabled = !!laeuft;
+  $('region').disabled = !!laeuft;
+  $('rechtsgebiet').disabled = !!laeuft;
+  if (zustandReferenzBereit()) $('mitReferenz').disabled = !!laeuft;
+}
+
+async function transkribiere(d) {
+  d.zustand = 'laeuft'; d.fehler = ''; d.start = Date.now();
+  d.abbruch = new AbortController();
+  const tick = setInterval(() => { if (!(document.activeElement && document.activeElement.closest('#liste textarea, #liste input'))) aktualisiere(); }, 1000);
+  aktualisiere();
+  try {
+    const r = await fetch('/api/transkribieren', {
+      method: 'POST',
+      headers: { 'Content-Type': d.datei.type || 'application/octet-stream', 'X-Dateiname': encodeURIComponent(d.datei.name) },
+      body: d.datei,
+      signal: d.abbruch.signal,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || typeof data.text !== 'string') throw new Error(data.fehler || 'Die Transkription ist fehlgeschlagen.');
+    if (!data.text.trim()) throw new Error('Die Spracherkennung hat keinen Text erkannt.');
+    if (d.art === 'untersuchung') { d.transkript = data.text; d.zustand = 'pruefen'; } else { d.text = data.text; d.zustand = 'bereit'; }
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    d.fehler = (e.message === 'Failed to fetch' ? 'Verbindung zum App-Server unterbrochen.' : e.message) +
+      (d.art === 'untersuchung' ? ' Sie können das Transkript auch einfügen.' : '');
+    d.zustand = d.art === 'untersuchung' ? 'pruefen' : 'fehler';
+  } finally {
+    clearInterval(tick);
+    d.abbruch = null;
+    aktualisiere();
+  }
+}
+
+// ---------- PDF → Text: Seiten mit Textebene direkt, Scan-Seiten über das Bild-Sprach-Modell ----------
+let pdfjs = null;
+async function ladePdfjs() {
+  if (!pdfjs) {
+    pdfjs = await import('/vendor/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.mjs';
+  }
+  return pdfjs;
+}
+function seitenText(inhalt) {
+  let t = '';
+  for (const it of inhalt.items) { t += it.str; t += it.hasEOL ? '\n' : (it.str && !it.str.endsWith(' ') ? ' ' : ''); }
+  return t.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+async function lesePdf(d, datei) {
+  d.abbruch = new AbortController();
+  const zeige = () => { const z = document.querySelector(`[data-pid="${d.id}"] .p-hinweis`); if (z) z.textContent = d.phase; else aktualisiere(); };
+  aktualisiere();
+  try {
+    const lib = await ladePdfjs();
+    const pdf = await lib.getDocument({ data: new Uint8Array(await datei.arrayBuffer()) }).promise;
+    const teile = [];
+    let gescannt = 0;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      if (d.abbruch.signal.aborted) return;
+      const seite = await pdf.getPage(n);
+      const text = seitenText(await seite.getTextContent());
+      if (text.replace(/\s/g, '').length >= 40) {
+        teile.push(`## Seite ${n}\n\n${text}`);
+      } else {
+        gescannt++;
+        d.phase = `Seite ${n} von ${pdf.numPages} wird vom Modell abgelesen (Scan) …`; zeige();
+        const vp1 = seite.getViewport({ scale: 1 });
+        const vp = seite.getViewport({ scale: Math.min(2, 1600 / vp1.width) });
+        const leinwand = document.createElement('canvas');
+        leinwand.width = Math.round(vp.width); leinwand.height = Math.round(vp.height);
+        const ctx = leinwand.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, leinwand.width, leinwand.height);
+        await seite.render({ canvasContext: ctx, viewport: vp }).promise;
+        const r = await fetch('/api/pdf-seite', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: d.abbruch.signal,
+          body: JSON.stringify({ bild: leinwand.toDataURL('image/jpeg', 0.85), seite: n }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.fehler || `Seite ${n} konnte nicht abgelesen werden.`);
+        teile.push(`## Seite ${n} (Scan, vom Modell abgelesen – bitte prüfen)\n\n${data.text || '[UNKLAR: kein Text erkannt]'}`);
+      }
+      d.text = teile.join('\n\n'); d.phase = `Seite ${n} von ${pdf.numPages} gelesen …`; zeige();
+      const feld = document.querySelector(`[data-pid="${d.id}"] .p-text`); if (feld) feld.value = d.text;
+    }
+    d.phase = gescannt ? `${pdf.numPages} Seiten, davon ${gescannt} gescannt (vom Modell abgelesen). Bitte prüfen und übernehmen.` : `${pdf.numPages} Seiten mit Text. Bitte prüfen und übernehmen.`;
+    d.zustand = 'pruefen';
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    d.fehler = (e.message === 'Failed to fetch' ? 'Verbindung zum App-Server unterbrochen.' : e.message) + (d.text ? ' Bisher gelesene Seiten stehen im Feld.' : '');
+    d.zustand = 'pruefen';
+  } finally {
+    d.abbruch = null;
+    aktualisiere();
+  }
+}
+function pdfBereich(d) {
+  const box = document.createElement('div');
+  box.className = 'pruef';
+  box.dataset.pid = d.id;
+  const hinweis = document.createElement('div');
+  hinweis.className = 'zustand p-hinweis';
+  hinweis.textContent = d.fehler || d.phase || '';
+  const feld = document.createElement('textarea');
+  feld.className = 'p-text';
+  feld.value = d.text;
+  feld.oninput = () => { d.text = feld.value; knopf.disabled = d.zustand !== 'pruefen' || !d.text.trim(); };
+  const knopf = document.createElement('button');
+  knopf.className = 'p-uebernehmen';
+  knopf.textContent = 'Übernehmen';
+  knopf.disabled = d.zustand !== 'pruefen' || !d.text.trim();
+  knopf.onclick = () => { d.zustand = 'bereit'; d.offen = false; aktualisiere(); };
+  box.append(hinweis, feld, knopf);
+  return box;
+}
+
+// ---------- Prüfbericht ----------
+async function zeigePruefbericht(befunde, region, rechtsgebiet) {
+  const box = $('pruefbericht');
+  box.hidden = false;
+  box.innerHTML = '<p class="zustand">Entwurf wird im Programm geprüft …</p>';
+  try {
+    const r = await fetch('/api/pruefen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ entwurf: $('text').value, befunde, region, rechtsgebiet }) });
+    const b = await r.json();
+    if (!r.ok) throw new Error(b.fehler || 'Prüfung fehlgeschlagen.');
+    const z = b.zusammenfassung;
+    const kz = (wert, text, gut) => `<div class="p-kennzahl ${gut ? 'gut' : 'schlecht'}"><strong>${wert}</strong><span>${text}</span></div>`;
+    const liste = (titel, werte) => werte.length ? `<details><summary>${esc(titel)} (${werte.length})</summary><ul>${werte.map((w) => `<li><strong>${esc(w.art)} ${esc(w.wert)}</strong> – Zeile ${w.zeile}: ${esc(w.kontext)}</li>`).join('')}</ul></details>` : '';
+    box.innerHTML = '<h3>Automatischer Prüfbericht</h3>' +
+      '<div class="p-kennzahlen">' +
+      kz(`${z.werteBelegt}/${z.werteGeprueft}`, 'Werte wörtlich in den Unterlagen belegt', z.werteNichtGefunden + z.werteAndereQuelle === 0) +
+      kz(z.werteNichtGefunden, 'Werte nicht in den Unterlagen gefunden', z.werteNichtGefunden === 0) +
+      kz(z.werteAndereQuelle, 'Werte aus anderem Dokument als angegeben', z.werteAndereQuelle === 0) +
+      kz(z.werteAusReferenz, 'Werte aus Orientierungswerten', true) +
+      kz(`${b.marker.fehlt}/${b.marker.unklar}/${b.marker.tabellenwert}`, 'Marker FEHLT / UNKLAR / TABELLENWERT', true) +
+      '</div>' +
+      liste('Nicht in den Unterlagen gefunden – bitte prüfen', b.nichtGefunden) +
+      liste('Aus anderem Dokument als angegeben', b.andereQuelle) +
+      liste('Aus den Orientierungswerten', b.ausReferenz) +
+      (b.warnungen.length ? `<details open><summary>Warnungen (${b.warnungen.length})</summary><ul>${b.warnungen.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>` : '') +
+      `<p class="zustand">${esc(b.hinweis)}</p>`;
+  } catch (e) {
+    box.innerHTML = `<p class="zustand fehler">${esc(e.message)}</p>`;
+  }
+}
+
+async function nimmDateien(fileList) {
+  meldung('');
+  const abgelehnt = [];
+  for (const f of fileList) {
+    const e = endung(f.name);
+    if (dateien.some((d) => d.dateiname === f.name)) continue;
+    if (TEXT.includes(e)) {
+      dateien.push({ name: f.name, dateiname: f.name, text: await f.text(), art: 'text', zustand: 'bereit' });
+    } else if (e === 'pdf' || f.type === 'application/pdf') {
+      const d = { id: 'p' + Date.now() + Math.random().toString(36).slice(2), name: f.name, dateiname: f.name, art: 'pdf', zustand: 'laeuft', text: '', phase: 'PDF wird gelesen …' };
+      dateien.push(d);
+      lesePdf(d, f);
+    } else if (AUDIO.includes(e) || (f.type || '').startsWith('audio/')) {
+      const d = neueUntersuchung(f);
+      dateien.push(d);
+      transkribiere(d);
+    } else {
+      abgelehnt.push(f.name);
+    }
+  }
+  if (abgelehnt.length) meldung('Nur .md, .txt, .pdf oder Audiodateien möglich. Nicht übernommen: ' + abgelehnt.join(', '), 'fehler');
+  aktualisiere();
+}
+
+const ablage = $('ablage');
+ablage.onclick = () => $('dateiwahl').click();
+$('btnEinfuegen').onclick = () => { dateien.push(neueUntersuchung(null)); aktualisiere(); };
+ablage.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') $('dateiwahl').click(); };
+$('dateiwahl').onchange = (e) => { const liste = [...e.target.files]; e.target.value = ''; nimmDateien(liste); };
+['dragenter', 'dragover'].forEach((t) => ablage.addEventListener(t, (e) => { e.preventDefault(); ablage.classList.add('aktiv'); }));
+['dragleave', 'drop'].forEach((t) => ablage.addEventListener(t, (e) => { e.preventDefault(); ablage.classList.remove('aktiv'); }));
+ablage.addEventListener('drop', (e) => nimmDateien([...e.dataTransfer.files]));
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('drop', (e) => e.preventDefault());
+
+$('btnStart').onclick = async () => {
+  if ($('text').value.trim() && !confirm('Der bisherige Entwurf wird ersetzt. Fortfahren?')) return;
+  const mitReferenz = $('mitReferenz').checked && !$('mitReferenz').disabled;
+  if (!statusOk.modell || !statusOk.vorgabe) await pruefeStatus();
+  meldung('');
+  $('stellen').style.display = 'none';
+  $('pruefbericht').hidden = true;
+  zeigeText();
+  const gesendet = dateien.filter((d) => d.zustand === 'bereit').map((d) => ({ name: d.name, text: d.text }));
+  const regionGewaehlt = $('region').value; const rechtsgebietGewaehlt = $('rechtsgebiet').value;
+  $('text').value = '';
+  laeuft = new AbortController();
+  $('btnStopp').hidden = false;
+  const start = Date.now();
+  let phase = 'Wartet auf das Modell';
+  const zeigeUhr = () => { $('uhr').textContent = `${phase} … ${Math.round((Date.now() - start) / 1000)} s`; };
+  zeigeUhr();
+  uhrTimer = setInterval(zeigeUhr, 1000);
+  aktualisiere();
+  try {
+    const r = await fetch('/api/gutachten', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        vorgabe: $('vorgabe').value,
+        referenz: mitReferenz,
+        region: $('region').value,
+        rechtsgebiet: $('rechtsgebiet').value,
+        befunde: gesendet,
+      }),
+      signal: laeuft.signal,
+    });
+    if (!r.ok) {
+      let text = 'Es ist ein Fehler aufgetreten.';
+      try { text = (await r.json()).fehler || text; } catch {}
+      meldung(text, 'fehler');
+    } else {
+      // Antwort besteht aus Ereignissen, eine JSON-Zeile je Ereignis
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let puffer = '';
+      let ende = null;
+      let fehlerText = '';
+      let moduleInfo = '';
+      const verarbeite = (zeile) => {
+        if (!zeile.trim()) return;
+        let e;
+        try { e = JSON.parse(zeile); } catch { return; }
+        if (e.art === 'denkt') { phase = `Modell überlegt (${Math.round(e.zeichen / 1000)}k Zeichen)`; zeigeUhr(); }
+        else if (e.art === 'text') {
+          phase = 'Modell schreibt';
+          $('text').value += e.d;
+          $('text').scrollTop = $('text').scrollHeight;
+        } else if (e.art === 'fehler') fehlerText = e.text;
+        else if (e.art === 'referenz') zeigeStellen(e);
+        else if (e.art === 'module') moduleInfo = `Regionsmodule (${e.region}): ${e.teile.join(', ')}.`;
+        else if (e.art === 'ende') ende = e;
+      };
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        puffer += dec.decode(value, { stream: true });
+        const zeilen = puffer.split('\n');
+        puffer = zeilen.pop();
+        zeilen.forEach(verarbeite);
+      }
+      verarbeite(puffer);
+      const dauer = Math.round((Date.now() - start) / 1000);
+      const hatText = $('text').value.trim().length > 0;
+      if (fehlerText) meldung(fehlerText, 'fehler');
+      else if (ende && ende.grund === 'length') {
+        meldung(hatText
+          ? 'Der Entwurf ist unvollständig: Die Kontextlänge des Modells war erschöpft. Bitte das Modell mit größerer Kontextlänge laden (z. B. 65.536) und erneut erstellen.'
+          : 'Das Modell hat nachgedacht, aber die Kontextlänge war erschöpft, bevor es schreiben konnte. Bitte das Modell mit größerer Kontextlänge laden (z. B. 65.536).', 'fehler');
+      } else if (!ende) meldung('Die Verbindung zum Modell wurde unterbrochen. Der Entwurf ist möglicherweise unvollständig.', 'fehler');
+      else if (!hatText) meldung('Das Modell hat keinen Text geliefert. Bitte erneut versuchen.', 'fehler');
+      else meldung(`Fertig nach ${dauer} Sekunden. ${moduleInfo} Bitte den Entwurf vollständig ärztlich prüfen.`, 'info');
+      if (hatText) zeigePruefbericht(gesendet, regionGewaehlt, rechtsgebietGewaehlt);
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') meldung('Abgebrochen.', 'info');
+    else meldung('Verbindung zum App-Server unterbrochen. Läuft das Fenster mit dem Server noch?', 'fehler');
+  } finally {
+    clearInterval(uhrTimer);
+    $('uhr').textContent = '';
+    laeuft = null;
+    $('btnStopp').hidden = true;
+    aktualisiere();
+  }
+};
+$('btnStopp').onclick = () => laeuft && laeuft.abort();
+$('btnPruefen').onclick = pruefeStatus;
+$('vorgabe').onchange = zeigeVorgabeStatus;
+$('region').onchange = zeigeRegionInfo;
+$('rechtsgebiet').onchange = zeigeRegionInfo;
+$('btnReferenz').onclick = async () => { await fetch('/api/referenz/vorbereiten', { method: 'POST' }); setTimeout(pruefeStatus, 800); };
+$('text').addEventListener('input', aktualisiere);
+
+// Vorschau
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'); }
+function markdown(md) {
+  const zeilen = md.split('\n'); let html = ''; let i = 0;
+  while (i < zeilen.length) {
+    const z = zeilen[i];
+    if (/^\s*\|/.test(z)) {
+      const rows = [];
+      while (i < zeilen.length && /^\s*\|/.test(zeilen[i])) rows.push(zeilen[i++]);
+      const zellen = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      html += '<table>';
+      rows.forEach((r, k) => {
+        if (/^\s*\|?\s*:?-{2,}/.test(r)) return;
+        const tag = k === 0 ? 'th' : 'td';
+        html += '<tr>' + zellen(r).map((c) => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+      });
+      html += '</table>'; continue;
+    }
+    if (/^\s*[-*] /.test(z)) {
+      html += '<ul>';
+      while (i < zeilen.length && /^\s*[-*] /.test(zeilen[i])) {
+        const tief = zeilen[i].match(/^\s*/)[0].length >= 2;
+        html += `<li${tief ? ' style="margin-left:1.5em"' : ''}>${inline(zeilen[i].replace(/^\s*[-*] /, ''))}</li>`; i++;
+      }
+      html += '</ul>'; continue;
+    }
+    const h = z.match(/^(#{1,4}) (.*)/);
+    if (h) html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    else if (z.trim()) html += `<p>${inline(z)}</p>`;
+    i++;
+  }
+  return html;
+}
+function zeigeText() { $('vorschau').style.display = 'none'; $('text').style.display = 'block'; $('btnAnsicht').textContent = 'Vorschau'; }
+$('btnAnsicht').onclick = () => {
+  if ($('vorschau').style.display === 'block') return zeigeText();
+  $('vorschau').innerHTML = markdown($('text').value);
+  $('vorschau').style.display = 'block'; $('text').style.display = 'none';
+  $('btnAnsicht').textContent = 'Bearbeiten';
+};
+
+// Verwendete Buchstellen anzeigen
+function zeigeStellen(e) {
+  const box = $('stellen');
+  box.innerHTML = '';
+  const kopf = document.createElement('strong');
+  kopf.textContent = e.stellen.length ? 'Dem Modell mitgegebene Buchstellen (bitte im Buch nachprüfen):' : 'Fachliteratur: ';
+  box.append(kopf);
+  if (e.stellen.length) {
+    const ul = document.createElement('ul');
+    ul.style.margin = '6px 0 0';
+    e.stellen.forEach((st) => {
+      const li = document.createElement('li');
+      li.textContent = `${st.kapitel}, S. ${st.seite_von}${st.seite_bis !== st.seite_von ? '–' + st.seite_bis : ''}`;
+      ul.append(li);
+    });
+    box.append(ul);
+  }
+  if (e.hinweis) { const h = document.createElement('div'); h.textContent = e.hinweis; box.append(h); }
+  box.style.display = 'block';
+}
+
+// Kopieren
+$('btnKopieren').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('text').value);
+    meldung('Der Entwurf ist in der Zwischenablage.', 'info');
+  } catch {
+    $('text').select();
+    document.execCommand('copy');
+    meldung('Der Entwurf ist in der Zwischenablage.', 'info');
+  }
+};
+
+// Word
+$('btnWord').onclick = async () => {
+  meldung('');
+  $('btnWord').disabled = true;
+  try {
+    const r = await fetch('/api/word', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: $('text').value }),
+    });
+    if (!r.ok) {
+      let text = 'Die Word-Datei konnte nicht erstellt werden.';
+      try { text = (await r.json()).fehler || text; } catch {}
+      throw new Error(text);
+    }
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `gutachten-entwurf-${new Date().toISOString().slice(0, 10)}.docx`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  } catch (e) {
+    meldung(e.message === 'Failed to fetch' ? 'Verbindung zum App-Server unterbrochen.' : e.message, 'fehler');
+  } finally {
+    aktualisiere();
+  }
+};
+
+// Herunterladen
+$('btnLaden').onclick = () => {
+  const datum = new Date().toLocaleDateString('de-DE');
+  const kopf = `> **KI-Entwurf vom ${datum}** – erstellt mit dem Gutachten-Assistenten (Prototyp, AKKI Hackathon 2026). ` +
+    `Nicht geprüft. Kein Ersatz für ärztliche Beurteilung. Alle Angaben sind mit den Originalunterlagen abzugleichen.\n\n`;
+  const blob = new Blob([kopf + $('text').value], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `gutachten-entwurf-${new Date().toISOString().slice(0, 10)}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+pruefeStatus();
+</script>
+</body>
+</html>
