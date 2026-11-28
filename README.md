@@ -58,3 +58,6 @@ Systemprompt ist `gutachten-vorgabe.md` (wortgetreu). Die Zusatzregeln aus dem F
 ## Für Erfahrene
 - Technik und Modell frei wählen, die Regeln in `CLAUDE.md` gelten trotzdem
 - Zwei Modelle auf denselben Testfällen vergleichen
+
+## Gutachten-Assistent – Light-Version (Windows, LM Studio)
+Stand 28.11.2026 im Ordner [`gutachten-assistent-light/`](gutachten-assistent-light/): Unterlagen als Text, aktuelle Untersuchung per Audio (Whisper), Körperregion/Rechtsgebiet, Fachliteratur, Word-Ausgabe. Technische Dokumentation: [`gutachten-assistent-light/DOKUMENTATION.md`](gutachten-assistent-light/DOKUMENTATION.md).

@@ -1,0 +1,14 @@
+.env
+node_modules
+_sicherung
+.DS_Store
+
+# Echte (anonymisierte) Unterlagen nur lokal, nie hochladen
+daten/privat/
+.claude/
+ergebnisse/
+
+# Fachliteratur: urheberrechtlich geschützt, nur lokal, nie hochladen
+referenz/
+.superpowers/
+__pycache__/
