@@ -175,6 +175,10 @@ async function* erzeugeEntwurf(befunde, { signal, einst } = {}) {
           promptTokens: d.prompt_eval_count ?? null,
           antwortTokens: d.eval_count ?? null,
           sekunden: d.total_duration ? Math.round(d.total_duration / 1e8) / 10 : null,
+          ladeSekunden: d.load_duration ? Math.round(d.load_duration / 1e7) / 100 : null,
+          leseSekunden: d.prompt_eval_duration ? Math.round(d.prompt_eval_duration / 1e7) / 100 : null,
+          schreibSekunden: d.eval_duration ? Math.round(d.eval_duration / 1e7) / 100 : null,
+          tokensProSekunde: d.eval_count && d.eval_duration ? Math.round(d.eval_count / (d.eval_duration / 1e9)) : null,
           abbruchGrund: d.done_reason || null,
           denktextZeichen,
           moeglicherweiseAbgeschnitten: (d.prompt_eval_count ?? 0) >= e.numCtx - 16,
@@ -239,9 +243,30 @@ function enthaeltWert(quelle, art, wert) {
   return quelle.includes(wert);
 }
 
+// Gleichwertige Schreibweisen, wie sie vor allem in Diktat-Umschriften vorkommen (Team-Entscheidung 28.11.2026):
+//   „50, 0, 55“ / „50/0/55“      gilt als „50-0-55“
+//   „2. Juni 2026“               gilt als „02.06.2026“ und „2.6.2026“
+// Der Text der Akte wird dabei NICHT verändert; die Varianten werden nur für den Abgleich ergänzt.
+const MONATE = { januar: 1, jänner: 1, februar: 2, märz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8,
+  september: 9, oktober: 10, november: 11, dezember: 12 };
+
+function vergleichsText(text) {
+  const t = normalisiere(text);
+  const varianten = [];
+  for (const m of t.matchAll(/(?<![\d.,])(\d{1,3})\s*[,/]\s*(\d{1,3})\s*[,/]\s*(\d{1,3})(?![\d])/g)) {
+    varianten.push(`${m[1]}-${m[2]}-${m[3]}`);
+  }
+  for (const m of t.matchAll(/(?<!\d)(\d{1,2})\.\s*(Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(\d{4})(?!\d)/gi)) {
+    const tag = Number(m[1]);
+    const monat = MONATE[m[2].toLowerCase()];
+    varianten.push(`${String(tag).padStart(2, '0')}.${String(monat).padStart(2, '0')}.${m[3]}`, `${tag}.${monat}.${m[3]}`);
+  }
+  return varianten.length ? `${t}\n${varianten.join(' ')}` : t;
+}
+
 function pruefeEntwurf(entwurf, befunde, vorgabe = '') {
   const quellen = befunde.map((b) => normalisiere(b.text));
-  const alleQuellen = quellen.join('\n');
+  const quellenVarianten = befunde.map((b) => vergleichsText(b.text));
   const soll = sollGliederung(vorgabe);
   const zeilen = String(entwurf).split('\n');
   const warnungen = [];
@@ -267,8 +292,13 @@ function pruefeEntwurf(entwurf, befunde, vorgabe = '') {
       .replace(/^\s*\d+[.)]\s+/, ' ');
     for (const { art, re } of WERT_MUSTER) {
       rest = rest.replace(re, (wert) => {
-        const inDoks = quellen.map((q, i) => (enthaeltWert(q, art, wert) ? i + 1 : 0)).filter(Boolean);
-        let status = 'belegt';
+        let inDoks = quellen.map((q, i) => (enthaeltWert(q, art, wert) ? i + 1 : 0)).filter(Boolean);
+        let schreibweise = false;
+        if (inDoks.length === 0) {
+          inDoks = quellenVarianten.map((q, i) => (enthaeltWert(q, art, wert) ? i + 1 : 0)).filter(Boolean);
+          schreibweise = inDoks.length > 0;
+        }
+        let status = schreibweise ? 'andere Schreibweise' : 'belegt';
         if (inDoks.length === 0) status = 'nicht gefunden';
         else if (verweise.length && !verweise.some((v) => inDoks.includes(v))) status = 'andere Quelle';
         werte.push({ art, wert, zeile: index + 1, kontext: roh.trim().slice(0, 160), status, inDoks, verweise });
@@ -324,6 +354,7 @@ function pruefeEntwurf(entwurf, befunde, vorgabe = '') {
 
   const nichtGefunden = werte.filter((w) => w.status === 'nicht gefunden');
   const andereQuelle = werte.filter((w) => w.status === 'andere Quelle');
+  const andereSchreibweise = werte.filter((w) => w.status === 'andere Schreibweise');
   const widersprueche = (String(entwurf).match(/Widerspruch:/g) || []).length;
 
   return {
@@ -334,6 +365,7 @@ function pruefeEntwurf(entwurf, befunde, vorgabe = '') {
       werteBelegt: werte.length - nichtGefunden.length - andereQuelle.length,
       werteNichtGefunden: nichtGefunden.length,
       werteAndereQuelle: andereQuelle.length,
+      werteAndereSchreibweise: andereSchreibweise.length, // zählen als belegt, nur zur Kenntnis
       warnungen: warnungen.length,
       widersprueche,
       auffaellig: fehlendeAbschnitte.length + nichtGefunden.length + andereQuelle.length + warnungen.length > 0,
@@ -341,6 +373,7 @@ function pruefeEntwurf(entwurf, befunde, vorgabe = '') {
     fehlendeAbschnitte,
     nichtGefunden,
     andereQuelle,
+    andereSchreibweise,
     platzhalter,
     warnungen,
     hinweis: 'Automatische Prüfung im Programm. Sie findet nicht alle Fehler und ersetzt nicht die Kontrolle am Original.',
