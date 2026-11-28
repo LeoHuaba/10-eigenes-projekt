@@ -63,9 +63,34 @@ Regeln für diese Module:
 
 | Datei | Verletzungsbild | Teil der Hauptdatei |
 |---|---|---|
+| `bild-allgemein.md` | Allgemeines Schema der Zusammenhangsfrage (wenn kein eigenes Bild passt) | Modul V-0 |
 | `bild-rotatorenmanschette.md` | Rotatorenmanschettenruptur | Modul V-RM |
+| `bild-bizepssehne.md` | Bizeps- und Trizepssehne | Modul V-BIZ |
+| `bild-schulterluxation.md` | Schulterluxation, Rezidive, SLAP-Läsion | Modul V-SLUX |
+| `bild-ac-gelenk.md` | AC-Gelenk-Sprengung | Modul V-AC |
+| `bild-meniskus.md` | Meniskusschaden | Modul V-MEN |
+| `bild-knie-baender.md` | Kreuzbänder, Seitenbänder, Knorpel, Patellaluxation, Quadrizeps-/Patellarsehne | Modul V-KNIE |
+| `bild-sprunggelenk.md` | Chronische Sprunggelenksinstabilität nach Außenbandverletzung | Modul V-SPG |
+| `bild-achillessehne.md` | Achillessehnenruptur | Modul V-ACH |
+| `bild-bandscheibe.md` | Bandscheibenvorfall nach Unfall | Modul V-BSV |
+| `bild-hws.md` | HWS-Distorsion | Modul V-HWS |
+| `bild-wirbelkoerperfraktur.md` | Wirbelkörperfraktur | Modul V-WKF |
+| `bild-osteoporose-fraktur.md` | Fraktur bei Osteoporose, pathologische Fraktur, Ermüdungsfraktur | Modul V-OST |
+| `bild-handgelenk.md` | Kahnbein, SL-Band, TFCC, Lunatumnekrose | Modul V-HG |
+| `bild-arthrose.md` | Posttraumatische Arthrose | Modul V-ARTH |
+| `bild-eigenkraft.md` | Schäden durch Eigenkraft (u. a. Bursitis, Muskel-/Sehnenriss), Abgrenzung zur Berufskrankheit | Modul V-EIG |
+| `bild-weichteile.md` | Kompartmentsyndrom, schwere Weichteilverletzung, Verbrennungsfolgen | Modul V-WEICH |
+| `bild-mittelbare-folgen.md` | Mittelbare Unfallfolgen (CRPS, Thrombose, Infekt, Refraktur, Folgesturz, Behandlungsfolgen) | Modul V-MITT |
+| `bild-hueftkopfnekrose.md` | Hüftkopfnekrose, Schenkelhalsfraktur, Koxarthrose nach Azetabulumfraktur | Modul V-HKN |
+| `bild-berufskrankheiten.md` | Berufskrankheiten als Abgrenzung (nur erkennen und melden) | Modul V-BK |
 
-Für die übrigen 20 Verletzungsbilder (z. B. Meniskus, Bandscheibe, Achillessehne, Halswirbelsäule) gibt es noch keine Kurzfassung (Teil D der Hauptdatei).
+Damit gibt es zu jedem Verletzungsbild aus Teil D der Hauptdatei eine Kurzfassung.
+
+Hinweise zu diesen Modulen:
+- Aufgenommen ist nur, was die Hauptdatei als belegt führt. Alles, was dort als offen, ungeprüft oder als Warnung markiert ist, fehlt bewusst.
+- Einige Bilder haben laut Hauptdatei keinen konsentierten Kriterienkatalog (z. B. AC-Gelenk, Schulterluxation, Arthrose, Sprunggelenk, Weichteile). Das steht dann im Kopf der Datei; die Zeilen sind Lehrbuchstand.
+- Die Module sagen dem Modell „rechne keinen Abstand und keine Seitendifferenz“. Die Hauptdatei erlaubt das an einzelnen Stellen oder überlässt es dem Programm. Die strengere Regel des Grund-Prompts (Regel 14) wurde beibehalten.
+- Die Listen „als fehlend zu nennen“ sind zum Teil Arbeitsregeln der Hauptdatei, keine Aussage einer Quelle.
 
 ## Beispiele
 
@@ -79,5 +104,6 @@ Für die übrigen 20 Verletzungsbilder (z. B. Meniskus, Bandscheibe, Achillesseh
 
 - Die Zahlen jeder Datei wurden beim Schreiben Zeile für Zeile gegen die Hauptdatei nachgewiesen.
 - Zusätzlich unabhängig gegengelesen: `mde-schulter.md` vollständig, `mde-hand.md` (Handgelenk, Unterarmdrehung, Daumen, Finger-Versteifungen), `mde-nerven.md` vollständig.
+- Bei allen `bild-`Dateien wurden Quellenkürzel und Zahlen mit Einheit per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Ob jede Zeile in der richtigen Spalte (für/gegen) steht, ist nicht unabhängig gegengelesen.
 - Mit dem lokalen Modell getestet ist bisher nur der Grund-Prompt ohne Modul. Die Module selbst sind noch nicht getestet.
 - Vor jeder echten Nutzung muss das Medizin-Team die Werte am Original bestätigen.
