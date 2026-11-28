@@ -19,9 +19,23 @@ Jede Datei bleibt unter 4.000 Zeichen. Die ausführliche Fassung mit allen Quell
 
 | Datei | Wann zuschalten | Teil der Hauptdatei |
 |---|---|---|
+| `recht-grundlagen.md` | Rechtsgebiet ist unklar oder es passt kein eigenes Rechtsmodul | Modul R0 |
 | `recht-guv.md` | Auftraggeber ist Berufsgenossenschaft oder Unfallkasse (Arbeits- oder Wegeunfall) | Modul R1 |
+| `recht-puv.md` | Private Unfallversicherung (Invalidität, Gliedertaxe) | Modul R2 |
+| `recht-haftpflicht.md` | Haftpflichtversicherer oder Zivilgericht (Schadensersatz, Schmerzensgeld) | Modul R3 |
+| `recht-entschaedigung.md` | Soziales Entschädigungsrecht, Soldatenentschädigung (GdS) | Modul R4 |
+| `recht-schwerbehinderung.md` | Versorgungsamt oder Sozialgericht, Feststellung des GdB, Merkzeichen | Modul R5 |
+| `recht-rentenversicherung.md` | Deutsche Rentenversicherung (Erwerbsminderung, Leistungsvermögen) | Modul R6 |
+| `recht-dienstunfall.md` | Dienstherr, Dienstunfall von Beamten | Modul R7 |
+| `recht-berufsunfaehigkeit.md` | Private Berufsunfähigkeitsversicherung, Frage der Arbeitsunfähigkeit | Modul R8 |
+| `recht-kranken-pflege.md` | Krankenkasse, Krankentagegeld, private Krankenversicherung, Pflegeversicherung | Modul R9 |
 
-Für private Unfallversicherung, Haftpflicht, Schwerbehindertenrecht, Rentenversicherung und Beamtenrecht gibt es noch keine Kurzfassung (Module R2 bis R9 der Hauptdatei).
+Hinweise zu den Rechtsmodulen:
+- Sie enthalten keine Wertetabellen (keine Gliedertaxe-, GdB- oder GdS-Werte). Orientierungswerte gibt es als Kurzfassung bisher nur für die gesetzliche Unfallversicherung (`mde-`Dateien).
+- Aufgenommen ist nur, was die Hauptdatei als belegt führt. Fristen und Schwellen, die dort als offen oder nur aus zweiter Hand belegt gelten, fehlen bewusst.
+- `recht-kranken-pflege.md` stützt sich laut Hauptdatei auf ein einziges Lehrbuch (LUD25); Gesetze und Urteile sind dort nicht am Original geprüft.
+- `recht-grundlagen.md`: Die Erkennungsmerkmale sind aus Begriffen und Paragrafen des Moduls R0 zusammengestellt, nicht wörtlich aus einer Liste übernommen.
+- Musterfristen der privaten Unfallversicherung stehen nur „zum Einordnen“ im Modul. Maßgeblich ist immer der Vertrag.
 
 ## Körperregion: Messgrößen
 
@@ -105,5 +119,6 @@ Hinweise zu diesen Modulen:
 - Die Zahlen jeder Datei wurden beim Schreiben Zeile für Zeile gegen die Hauptdatei nachgewiesen.
 - Zusätzlich unabhängig gegengelesen: `mde-schulter.md` vollständig, `mde-hand.md` (Handgelenk, Unterarmdrehung, Daumen, Finger-Versteifungen), `mde-nerven.md` vollständig.
 - Bei allen `bild-`Dateien wurden Quellenkürzel und Zahlen mit Einheit per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Ob jede Zeile in der richtigen Spalte (für/gegen) steht, ist nicht unabhängig gegengelesen.
+- Bei allen `recht-`Dateien (außer `recht-guv.md`, früher geprüft) wurden Quellenkürzel, Paragrafen und Zahlen per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Eine juristische Gegenlesung gibt es nicht.
 - Mit dem lokalen Modell getestet ist bisher nur der Grund-Prompt ohne Modul. Die Module selbst sind noch nicht getestet.
 - Vor jeder echten Nutzung muss das Medizin-Team die Werte am Original bestätigen.
