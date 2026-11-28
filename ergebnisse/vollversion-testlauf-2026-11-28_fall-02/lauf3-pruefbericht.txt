@@ -1,0 +1,42 @@
+Prüfbericht
+487/502
+Werte wörtlich in den Unterlagen belegt
+12
+Werte nicht in den Unterlagen gefunden
+2
+Werte aus anderem Dokument als angegeben
+1
+Werte aus Orientierungswerten
+0/0/0
+Marker FEHLT / UNKLAR / TABELLENWERT
+Nicht in den Unterlagen gefunden – bitte prüfen (12)
+Aus anderem Dokument als angegeben (2)
+Aus den Orientierungswerten (1)
+
+Automatische Prüfung im Programm. Sie findet nicht alle Fehler und ersetzt nicht die Kontrolle am Original.
+
+Als Word herunterladen
+Vorschau
+Als .md herunterladen
+Kopieren
+
+--- Einzelwerte ---
+Nicht in den Unterlagen gefunden – bitte prüfen (12)
+Datum 25.11.2026 – Zeile 7: **Untersuchung am:** 25.11.2026
+Datum 25.11.2026 – Zeile 8: **Grundlagen:** Aktenauszug (Dokumente 1–32), eigene Untersuchung am 25.11.2026, Bildgebung (Röntgen 18.11.2024, CT 21.11.2024, CT 20.03.2025, MRT 05.09.2025, R
+Datum 25.11.2026 – Zeile 73: | 25.11.2026 | Dok. 34, eigene Untersuchung | Siehe Abschnitt 4. |
+Datum 25.11.2026 – Zeile 79: | **Händigkeit** | „Rechtshänder" (Dok. 3, Notaufnahme 18.11.2024; Dok. 32, D-Arzt 08.10.2026; Dok. 34, eigene Untersuchung 25.11.2026) | „Linkshänder" (Dok. 27
+Datum 25.11.2026 – Zeile 91: Der Versicherte gibt an (Dok. 9, Fragebogen 05.12.2024; Dok. 34, eigene Untersuchung 25.11.2026): Er sei rückwärts von der Anlegeleiter gekippt, habe sich mit d
+Datum 25.11.2026 – Zeile 117: ## 4. Untersuchungsbefund (eigene Untersuchung am 25.11.2026)
+Zahl 2.1 – Zeile 121: Größe 181 cm, Gewicht 93 kg (Dok. 34). Rechtshänder (Dok. 34; vgl. Widerspruch in Dok. 27, siehe 2.1).
+Datum 25.11.2026 – Zeile 139: Messwerte der eigenen Untersuchung am 25.11.2026 (Dok. 34), Neutral-Null-Methode:
+Datum 25.11.2026 – Zeile 165: | **25.11.2026 (eigene)** | **Dok. 34** | **60, 0, 30** | **95, 0, 30** | **30, 0, 85** [a/p nicht getrennt] | **10, 0, 70** [a/p nicht getrennt] |
+Datum 25.11.2026 – Zeile 169: Eigene Untersuchung am 25.11.2026 (Dok. 34):
+Zahl 2.1 – Zeile 290: Der Sturz von einer Anlegeleiter aus einer Höhe von 2–3 m am 18.11.2024 ist als Arbeitsunfall anerkannt (Dok. 1). Die genaue Mechanik des Sturzes ist in den Unt
+Zahl 2.1 – Zeile 310: Die unterschiedlichen Schilderungen (siehe 2.1) betreffen primär die genaue Körperhaltung und den Aufprallpunkt. Für die Kausalitätsbeurteilung ist entscheidend
+Aus anderem Dokument als angegeben (2)
+Zahl 45 – Zeile 81: | **Unfallzeit** | 10:30 Uhr (Dok. 2, Unfallanzeige) | „gegen ca. 11:15 Uhr" (Dok. 3, Patient in Notaufnahme) | „Kurz nach 10 Uhr" (Dok. 9, Fragebogen) | Abweic
+Zahl 13 – Zeile 265: | 13 | Anpassungsstörung mit längerer depressiver Reaktion (F43.21) – im Zusammenhang mit den Unfallfolgen | F43.21 | Dok. 26 |
+Aus den Orientierungswerten (1)
+Zahl 57 – Zeile 284: Der 57-jährige Dachdecker (Vorarbeiter) stürzte am 18.11.2024 bei versicherter Tätigkeit von einer Anlegeleiter aus einer Höhe von 2–3 m (je nach Quelle). Er er
+

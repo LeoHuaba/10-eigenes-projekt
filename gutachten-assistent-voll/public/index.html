@@ -674,6 +674,7 @@ $('btnStart').onclick = async () => {
           ? 'Der Entwurf ist unvollständig: Die Kontextlänge des Modells war erschöpft. Bitte das Modell mit größerer Kontextlänge laden (z. B. 65.536) und erneut erstellen.'
           : 'Das Modell hat nachgedacht, aber die Kontextlänge war erschöpft, bevor es schreiben konnte. Bitte das Modell mit größerer Kontextlänge laden (z. B. 65.536).', 'fehler');
       } else if (!ende) meldung('Die Verbindung zum Modell wurde unterbrochen. Der Entwurf ist möglicherweise unvollständig.', 'fehler');
+      else if (ende.mittenImSatz) meldung('Der Entwurf endet mitten im Satz und ist vermutlich unvollständig: Das Modell hat die Antwort vorzeitig beendet. Tipp: in der .env GUTACHTEN_DENKEN=aus setzen und erneut erstellen.', 'fehler');
       else if (!hatText) meldung('Das Modell hat keinen Text geliefert. Bitte erneut versuchen.', 'fehler');
       else meldung(`Fertig nach ${dauer} Sekunden. ${moduleInfo} Bitte den Entwurf vollständig ärztlich prüfen.`, 'info');
       if (hatText) zeigePruefbericht(gesendet, regionGewaehlt, rechtsgebietGewaehlt);
