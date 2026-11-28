@@ -31,7 +31,7 @@ Jede Datei bleibt unter 4.000 Zeichen. Die ausführliche Fassung mit allen Quell
 | `recht-kranken-pflege.md` | Krankenkasse, Krankentagegeld, private Krankenversicherung, Pflegeversicherung | Modul R9 |
 
 Hinweise zu den Rechtsmodulen:
-- Sie enthalten keine Wertetabellen (keine Gliedertaxe-, GdB- oder GdS-Werte). Orientierungswerte gibt es als Kurzfassung bisher nur für die gesetzliche Unfallversicherung (`mde-`Dateien).
+- Sie enthalten keine Wertetabellen (keine Gliedertaxe-, GdB- oder GdS-Werte). Orientierungswerte stehen in eigenen Dateien: `mde-` (gesetzliche Unfallversicherung), `gliedertaxe-` (private Unfallversicherung), `gdb-` (Schwerbehindertenrecht).
 - Aufgenommen ist nur, was die Hauptdatei als belegt führt. Fristen und Schwellen, die dort als offen oder nur aus zweiter Hand belegt gelten, fehlen bewusst.
 - `recht-kranken-pflege.md` stützt sich laut Hauptdatei auf ein einziges Lehrbuch (LUD25); Gesetze und Urteile sind dort nicht am Original geprüft.
 - `recht-grundlagen.md`: Die Erkennungsmerkmale sind aus Begriffen und Paragrafen des Moduls R0 zusammengestellt, nicht wörtlich aus einer Liste übernommen.
@@ -73,6 +73,49 @@ Regeln für diese Module:
 - Zeilen aus der Warnliste (Teil W der Hauptdatei) und der Offen-Liste (Teil G) sind nicht enthalten.
 - Die Werte gelten nicht für private Unfallversicherung, GdB oder Rentenversicherung.
 
+## Orientierungswerte Invalidität (nur private Unfallversicherung)
+
+| Datei | Inhalt | Teil der Hauptdatei |
+|---|---|---|
+| `gliedertaxe-allgemein.md` | Musterwerte der Gliedertaxe (AUB 2020 neben AUB 88), Beinlängendifferenz, Achsabweichung, Endoprothese, Thrombosefolgen | R2 Gliedertaxe, R2-INV-ALLG |
+| `gliedertaxe-schulter.md` | Schulter und Oberarm (beide Lesarten) | R2-INV-SCH |
+| `gliedertaxe-ellenbogen.md` | Ellenbogen und Unterarm | R2-INV-ELL |
+| `gliedertaxe-hand.md` | Handgelenk, Hand und Finger | R2-INV-HAN |
+| `gliedertaxe-huefte.md` | Hüfte und Oberschenkel | R2-INV-HUE |
+| `gliedertaxe-knie.md` | Knie und Unterschenkel | R2-INV-KNI |
+| `gliedertaxe-fuss.md` | Sprunggelenk, Fuß und Zehen | R2-INV-FUS |
+| `gliedertaxe-wirbelsaeule.md` | Becken, Brustkorb, Bauchdecke (außerhalb der Gliedertaxe, Prozent); für die Wirbelsäule selbst bewusst kein Wert | R2-INV-WS |
+
+Regeln für diese Module:
+- Das Modell legt keinen Invaliditätsgrad fest. Es zitiert höchstens eine Zeile wörtlich mit Quelle und Stand und schreibt danach `[gutachterliche Festlegung erforderlich]`.
+- Die Werte sind Bruchteile (Zwanzigstel) des Arm-, Hand-, Bein- oder Fußwerts. Das Modell rechnet sie nicht in Prozent um, denn der Prozentwert hängt vom Vertrag ab.
+- Die Musterwerte der Gliedertaxe sind unverbindlich. Maßgeblich ist der Versicherungsschein.
+- Kürzel: FGIMB 2024 = Bemessungsempfehlungen der Fachgesellschaft, Stand 09/2024. LUD25 = Ludolph 2025 (Abdruck der FGIMB-Empfehlungen „Stand 04/2024“). GK14 = zurückgenommene ältere Empfehlungen, in den Zeilen als „älterer Tabellenstand“ gekennzeichnet.
+- Aus Platzgründen fehlen fast alle Angaben aus GK08 und einige seltene Zeilen (z. B. Sensibilitätsverluste der Finger, Meniskus, Krallenzehen, Klump- und Hohlfuß). Dadurch fehlt an wenigen Zeilen der Vermerk `Quellenkonflikt:`, obwohl die Hauptdatei dort einen abweichenden älteren Wert nennt.
+- Kein Modul für Nervenausfälle: Die Hauptdatei gibt vor, dass dort kein Wert genannt und auf das neurologische Zusatzgutachten verwiesen wird.
+- Schulter: Die Prozentwerte „außerhalb der Gliedertaxe“ stammen aus einem einzigen Lehrbuch (LUD25 Tab. 5.19); der Abgleich mit der Zeitschriftenfassung ist in der Hauptdatei noch offen.
+
+## Orientierungswerte GdB (Schwerbehindertenrecht; der amtliche Text sagt „GdS“)
+
+| Datei | Inhalt | Teil der Hauptdatei |
+|---|---|---|
+| `gdb-allgemein.md` | Endoprothesen (Mindestwerte), aseptische Nekrosen, Arm- und Beinverkürzung | R5-GdB-ALLG |
+| `gdb-verluste.md` | Verluste an Arm und Bein | R5-GdB-ALLG |
+| `gdb-nerven.md` | vollständige Nervenausfälle an Arm und Bein | R5-GdB-ALLG |
+| `gdb-schulter.md` | Schulter und Oberarm | R5-GdB-SCH |
+| `gdb-ellenbogen.md` | Ellenbogen und Unterarm | R5-GdB-ELL |
+| `gdb-hand.md` | Handgelenk, Hand und Finger | R5-GdB-HAN |
+| `gdb-huefte.md` | Hüfte, Oberschenkel und Becken | R5-GdB-HUE |
+| `gdb-knie.md` | Knie und Unterschenkel | R5-GdB-KNI |
+| `gdb-fuss.md` | Sprunggelenk, Fuß und Zehen | R5-GdB-FUS |
+| `gdb-wirbelsaeule.md` | Wirbelsäule | R5-GdB-WS |
+
+Regeln für diese Module:
+- Das Modell legt keinen GdB fest und bildet keinen Gesamt-GdB. Es zitiert höchstens eine Zeile wörtlich und schreibt danach `[gutachterliche Festlegung erforderlich]`.
+- Enthalten sind nur die amtlichen Zeilen der Versorgungsmedizin-Verordnung (Teil B Nr. 18, Stand laut Hauptdatei: zuletzt geändert 29.09.2025, abgerufen 27.11.2026). Lehrbuchwerte fehlen bewusst: Die Hauptdatei gibt vor, dass nur die amtliche Zeile ausgegeben wird.
+- Nicht enthalten: chronische Osteomyelitis (in der Hauptdatei noch am amtlichen Text zu prüfen), die Schmerz-Sätze (dort Quellenkonflikt), Klumpfuß und Zehenverkrümmungen (Platz).
+- In `gdb-fuss.md` sind einige Befundtexte gekürzt („OSG/USG“, „wie vor“); die Werte sind unverändert.
+
 ## Verletzungsbild: Kriterien für die Zusammenhangsfrage
 
 | Datei | Verletzungsbild | Teil der Hauptdatei |
@@ -113,6 +156,8 @@ Hinweise zu diesen Modulen:
 | Distale Radiusfraktur, Auftrag der Berufsgenossenschaft | `recht-guv.md`, `region-hand.md`, bei Bedarf `mde-hand.md` |
 | Schultersturz mit strittiger Sehnenruptur, Berufsgenossenschaft | `recht-guv.md`, `region-schulter.md`, `bild-rotatorenmanschette.md` |
 | Unterschenkelbruch mit Peroneuslähmung, Berufsgenossenschaft | `recht-guv.md`, `region-knie.md`, `mde-nerven.md` |
+| Knieverletzung, private Unfallversicherung | `recht-puv.md`, `region-knie.md`, bei Bedarf `gliedertaxe-knie.md` |
+| Hüftprothese, Antrag beim Versorgungsamt | `recht-schwerbehinderung.md`, `region-huefte.md`, bei Bedarf `gdb-allgemein.md` |
 
 ## Stand der Prüfung
 
@@ -120,5 +165,6 @@ Hinweise zu diesen Modulen:
 - Zusätzlich unabhängig gegengelesen: `mde-schulter.md` vollständig, `mde-hand.md` (Handgelenk, Unterarmdrehung, Daumen, Finger-Versteifungen), `mde-nerven.md` vollständig.
 - Bei allen `bild-`Dateien wurden Quellenkürzel und Zahlen mit Einheit per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Ob jede Zeile in der richtigen Spalte (für/gegen) steht, ist nicht unabhängig gegengelesen.
 - Bei allen `recht-`Dateien (außer `recht-guv.md`, früher geprüft) wurden Quellenkürzel, Paragrafen und Zahlen per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Eine juristische Gegenlesung gibt es nicht.
+- Bei allen `gliedertaxe-` und `gdb-`Dateien wurde jede Tabellenzeile beim Schreiben per Programm gegen die Hauptdatei geprüft und danach ein zweites Mal unabhängig (Zahlen je Zeile). Die Schulter-Prozentwerte und die Musterwerte der Gliedertaxe wurden von Hand verglichen.
 - Mit dem lokalen Modell getestet ist bisher nur der Grund-Prompt ohne Modul. Die Module selbst sind noch nicht getestet.
 - Vor jeder echten Nutzung muss das Medizin-Team die Werte am Original bestätigen.
