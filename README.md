@@ -1,24 +1,33 @@
-# 10 · Eigenes Projekt
+# Gutachten-Assistent Unfallchirurgie / Orthopädie
 
 > Prototyp für den AKKI Hackathon 2026. Nur Testdaten, kein Medizinprodukt, kein Ersatz für ärztliche Beurteilung.
 
-**Bereich:** [eintragen]
+**Was wir gebaut haben, in welcher Reihenfolge und mit welchen Ergebnissen:** [`PROJEKTDOKUMENTATION.md`](PROJEKTDOKUMENTATION.md) (mit Chronologie).
 
-**Idee:** [In einem Satz: Was soll die App können?]
+**Bereich:** Unfallchirurgie / Orthopädie – private und gesetzliche Unfallbegutachtung
 
-Dieses Repository ist eine leere Vorlage für ein eigenes Thema. Aufbau und Regeln entsprechen den Use Cases 01 bis 09. Die Platzhalter in eckigen Klammern füllt ihr in Block 2 des Spickzettels aus, am besten gemeinsam mit eurem Coding-Agenten.
+**Idee:** Ein Assistent, der aus Befunden, Arztbriefen, OP-Berichten und dem Arzt-Patienten-Gespräch einen strukturierten Gutachten-Entwurf erstellt, den die Ärztin oder der Arzt anschließend prüft und überarbeitet.
+
+Dieses Repository ist aus der Hackathon-Vorlage „10 · Eigenes Projekt“ entstanden. Aufbau und Regeln entsprechen den Use Cases 01 bis 09.
 
 ## Warum
-[Welches Problem aus dem klinischen Alltag löst ihr?]
+Für ein unfallchirurgisches Gutachten müssen viele Unterlagen gelesen, chronologisch geordnet und mit der eigenen Untersuchung und Anamnese zusammengeführt werden. Das kostet viel Zeit, ist fehleranfällig und hat mit der eigentlichen ärztlichen Beurteilung wenig zu tun. Der Assistent übernimmt das Sammeln und Ordnen. Die Bewertung bleibt beim Menschen.
 
 ## Was am Ende stehen soll
-- [Funktion 1]
-- [Funktion 2]
-- [Funktion 3]
+- Befund-Dateien hineinziehen → strukturierte Übersicht mit Quellenangaben
+- Gesprächsaufnahme hochladen → Transkript und strukturierte Anamnese
+- Ein Klick → Gutachten-Entwurf, der beides zusammenführt, Lücken und Widersprüche markiert und bearbeitet werden kann
 
-**Erfolgskriterium:** [Woran erkennt ihr am Ende, dass es funktioniert?]
+**Erfolgskriterium:** Bei den Testfällen stimmen alle übernommenen Angaben (Daten, Diagnosen, Bewegungsmaße) mit den Quelldokumenten überein, jede Angabe hat eine Quelle, und fehlende Angaben sind als `[FEHLT: …]` markiert statt erfunden.
 
-## So startet ihr
+## Drei Versionen
+| Version | Ordner | Für |
+|---|---|---|
+| Hauptversion | dieser Ordner (`server.js`, `kern.js`, `public/`) | Mac; Modell über Ollama lokal oder auf RunPod, Diktat mit Whisper, Prüfbericht |
+| Light-Version | [`gutachten-assistent-light/`](gutachten-assistent-light/) | Windows-PC mit LM Studio |
+| Vollversion | [`gutachten-assistent-voll/`](gutachten-assistent-voll/) | Windows-PC mit LM Studio oder Ollama/RunPod, PDF-Akten, Prüfbericht, Word |
+
+## Mit dem Coding-Agenten weiterarbeiten
 1. Oben auf **Code → Download ZIP** klicken und entpacken.
 2. Im entpackten Ordner ein Terminal öffnen und `claude` eingeben (bei Codex: `codex`).
 3. `SPICKZETTEL.md` öffnen und mit Block 1 beginnen.
@@ -27,7 +36,7 @@ Dieses Repository ist eine leere Vorlage für ein eigenes Thema. Aufbau und Rege
 ## Gutachten-Assistent starten
 1. Modell bereitstellen: Ollama auf diesem Rechner (`http://127.0.0.1:11434`) oder auf dem RunPod-Server über den SSH-Tunnel (`http://127.0.0.1:11435`). Adresse und Modell stehen in `.env` (`OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_NUM_CTX`).
 2. Im Projektordner starten: `node --env-file=.env server.js` und `http://localhost:3000` öffnen.
-3. Akten als `.md` hochladen, „Gutachten erstellen“ klicken. Nach dem Entwurf erscheint automatisch der **Prüfbericht**: Jede Zahl, jedes Datum, jeder ICD-Code und jeder Neutral-Null-Wert wird wörtlich in den Akten gesucht; fehlende Abschnitte und ausgefüllte Bewertungsfelder (MdE, Kausalität) werden gemeldet.
+3. Akten als `.md` hochladen (optional die Untersuchung diktieren: Whisper über `WHISPER_URL`, Umschrift vor der Übernahme prüfen), „Gutachten erstellen“ klicken. Nach dem Entwurf erscheint automatisch der **Prüfbericht**: Jede Zahl, jedes Datum, jeder ICD-Code und jeder Neutral-Null-Wert wird wörtlich in den Akten gesucht; fehlende Abschnitte und ausgefüllte Bewertungsfelder (MdE, Kausalität) werden gemeldet.
 
 Systemprompt ist `gutachten-vorgabe.md` (wortgetreu). Die Zusatzregeln aus dem Framework (Teil A6) liegen in `prompt/zusatzregeln-a6.md` und sind aus (`ZUSATZREGELN_A6=nein`); ob sie gelten, entscheidet das Team.
 
@@ -49,6 +58,16 @@ Systemprompt ist `gutachten-vorgabe.md` (wortgetreu). Die Zusatzregeln aus dem F
 | `gutachten-vorgabe.md` | Systemprompt (Regeln und 13-Punkte-Gliederung) |
 | `daten/` | Testfälle, je Fall ein Ordner (`fall-01/`: fiktive distale Radiusfraktur) |
 | `daten/QUELLEN.md` | Vorlage zum Eintragen eurer Datenquellen, mit Tipps zur Suche |
+| `daten/fall-02-humerus-luxationsfraktur/` | fiktive BG-Akte über 2 Jahre (33 Dokumente, PDF mit 55 Seiten) für ein Zusammenhangsgutachten |
+| `beispiel-gutachten-entwurf-fiktiv.md` | Beispiel-Entwurf zu Fall 01 |
+| `prompt/` | Kurz-Prompt, Zusatzregeln A6, 65 Wissensmodule (Recht, Regionen, Verletzungsbilder, MdE, Gliedertaxe, GdB), Modultest |
+| `reports/`, `research_notes/` | Framework „Gutachten-Agent“ mit Quellen und Lehrbuchabgleich, Recherche-Notizen |
+| `ergebnisse/` | alle Testläufe mit Entwürfen, Prüfberichten und Auswertungen |
+| `runpod/` | Startskripte für Ollama und Whisper auf dem gemieteten RunPod-Server |
+| `werkzeuge/akte-als-pdf.js` | baut aus Markdown-Dokumenten eine PDF-Akte |
+| `lokaler-chat/` | einfache Chatseite für ein Ollama-Modell |
+| `gutachten-assistent-light/`, `gutachten-assistent-voll/` | Light- und Vollversion mit eigener Dokumentation |
+| `PROJEKTDOKUMENTATION.md` | Gesamtdokumentation mit Chronologie, Ergebnissen, Entscheidungen und offenen Punkten |
 
 ## Stolpersteine
 - Das Thema klein halten: Eine Funktion, die am Ende sicher läuft, ist mehr wert als drei halbe
