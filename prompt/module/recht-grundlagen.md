@@ -29,7 +29,7 @@ Gilt, wenn das Rechtsgebiet unklar ist oder kein eigenes Rechtsmodul zugeschalte
 Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Ursachenzusammenhang:
 - Einordnung der Vorbefunde:
-- MdE / Invaliditätsgrad / GdB / GdS:
+- MdE / Invaliditätsgrad / GdB / GdS (Vorschlag nach Regel 22 nur mit Wertemodul, danach der Platzhalter):
 
 **Abschnitt 13: nenne mit [fehlt in den Unterlagen], was fehlt**
 - Rechtsgebiet, Auftraggeber, Gutachtenart, Fragen; Erstbefund.

@@ -67,7 +67,7 @@ Diese Module enthalten bewusst keine Normalwerte der Beweglichkeit. Die Werte de
 | `mde-allgemein.md` | Endoprothesen, Beinverkürzung, Pseudarthrosen, Osteomyelitis, Achsenfehler, große Gliedmaßenverluste | R1-MdE-ALLG |
 
 Regeln für diese Module:
-- Das Modell legt keine MdE fest. Es zitiert höchstens einen Wert wörtlich mit Quelle und Stand und schreibt danach `[gutachterliche Festlegung erforderlich]`.
+- Das Modell legt keine MdE fest. Es zitiert höchstens einen Wert wörtlich mit Quelle und Stand und schreibt danach `[gutachterliche Festlegung erforderlich]`. Seit 28.11.2026 macht es daraus einen gekennzeichneten Vorschlag („Vorschlag (keine Festlegung): …“, Regel 22 des Grund-Prompts); die Festlegung bleibt beim Menschen.
 - Je Zeile stehen alle Quellen nebeneinander. Bei abweichenden Zahlen steht `Quellenkonflikt:`.
 - Kürzel: DGUV 2025 = DGUV-Konsens 12/2025 (Neufälle ab 01.01.2026), DGUV 2019 = DGUV-Konsens 10/2019, DGOU 2021 = Fachgesellschaft, GK14 = Weise/Schiltenwolf 2014, GK08 = Weise/Schiltenwolf 2008, LUD25 = Ludolph 2025 (kennt den DGUV-Konsens 12/2025 nicht).
 - Zeilen aus der Warnliste (Teil W der Hauptdatei) und der Offen-Liste (Teil G) sind nicht enthalten.
@@ -87,7 +87,7 @@ Regeln für diese Module:
 | `gliedertaxe-wirbelsaeule.md` | Becken, Brustkorb, Bauchdecke (außerhalb der Gliedertaxe, Prozent); für die Wirbelsäule selbst bewusst kein Wert | R2-INV-WS |
 
 Regeln für diese Module:
-- Das Modell legt keinen Invaliditätsgrad fest. Es zitiert höchstens eine Zeile wörtlich mit Quelle und Stand und schreibt danach `[gutachterliche Festlegung erforderlich]`.
+- Das Modell legt keinen Invaliditätsgrad fest. Es zitiert höchstens eine Zeile wörtlich mit Quelle und Stand und schreibt danach `[gutachterliche Festlegung erforderlich]`. Seit 28.11.2026 macht es daraus einen gekennzeichneten Vorschlag („Vorschlag (keine Festlegung): …“, Regel 22 des Grund-Prompts); die Festlegung bleibt beim Menschen.
 - Die Werte sind Bruchteile (Zwanzigstel) des Arm-, Hand-, Bein- oder Fußwerts. Das Modell rechnet sie nicht in Prozent um, denn der Prozentwert hängt vom Vertrag ab.
 - Die Musterwerte der Gliedertaxe sind unverbindlich. Maßgeblich ist der Versicherungsschein.
 - Kürzel: FGIMB 2024 = Bemessungsempfehlungen der Fachgesellschaft, Stand 09/2024. LUD25 = Ludolph 2025 (Abdruck der FGIMB-Empfehlungen „Stand 04/2024“). GK14 = zurückgenommene ältere Empfehlungen, in den Zeilen als „älterer Tabellenstand“ gekennzeichnet.
@@ -111,7 +111,7 @@ Regeln für diese Module:
 | `gdb-wirbelsaeule.md` | Wirbelsäule | R5-GdB-WS |
 
 Regeln für diese Module:
-- Das Modell legt keinen GdB fest und bildet keinen Gesamt-GdB. Es zitiert höchstens eine Zeile wörtlich und schreibt danach `[gutachterliche Festlegung erforderlich]`.
+- Das Modell legt keinen GdB fest und bildet keinen Gesamt-GdB. Es zitiert höchstens eine Zeile wörtlich und schreibt danach `[gutachterliche Festlegung erforderlich]`. Seit 28.11.2026 macht es daraus einen gekennzeichneten Vorschlag („Vorschlag (keine Festlegung): …“, Regel 22 des Grund-Prompts); die Festlegung bleibt beim Menschen.
 - Enthalten sind nur die amtlichen Zeilen der Versorgungsmedizin-Verordnung (Teil B Nr. 18, Stand laut Hauptdatei: zuletzt geändert 29.09.2025, abgerufen 27.11.2026). Lehrbuchwerte fehlen bewusst: Die Hauptdatei gibt vor, dass nur die amtliche Zeile ausgegeben wird.
 - Nicht enthalten: chronische Osteomyelitis (in der Hauptdatei noch am amtlichen Text zu prüfen), die Schmerz-Sätze (dort Quellenkonflikt), Klumpfuß und Zehenverkrümmungen (Platz).
 - In `gdb-fuss.md` sind einige Befundtexte gekürzt („OSG/USG“, „wie vor“); die Werte sind unverändert.
@@ -166,5 +166,5 @@ Hinweise zu diesen Modulen:
 - Bei allen `bild-`Dateien wurden Quellenkürzel und Zahlen mit Einheit per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Ob jede Zeile in der richtigen Spalte (für/gegen) steht, ist nicht unabhängig gegengelesen.
 - Bei allen `recht-`Dateien (außer `recht-guv.md`, früher geprüft) wurden Quellenkürzel, Paragrafen und Zahlen per Programm im zugehörigen Abschnitt der Hauptdatei wiedergefunden. Eine juristische Gegenlesung gibt es nicht.
 - Bei allen `gliedertaxe-` und `gdb-`Dateien wurde jede Tabellenzeile beim Schreiben per Programm gegen die Hauptdatei geprüft und danach ein zweites Mal unabhängig (Zahlen je Zeile). Die Schulter-Prozentwerte und die Musterwerte der Gliedertaxe wurden von Hand verglichen.
-- Mit dem lokalen Modell getestet ist bisher nur der Grund-Prompt ohne Modul. Die Module selbst sind noch nicht getestet.
+- Getestet am 28.11.2026 mit `qwen3.8:27b` auf RunPod (je ein Lauf, vier Fälle, Programm `prompt/modultest/modultest.js`, Ergebnisse in `ergebnisse/modultest-…`). GdB- und Gliedertaxe-Vorschläge kamen in der richtigen Form. Beim MdE-Vorschlag fürs Handgelenk wurde eine nicht passende Tabellenzeile gewählt; im Schulterfall standen Überlegungen des Modells im Entwurf. Mit dem kleinen Modell auf dem Mac sind die Module nicht getestet.
 - Vor jeder echten Nutzung muss das Medizin-Team die Werte am Original bestätigen.

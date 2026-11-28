@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte Invalidität Ellenbogen und Unterarm (private Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, bilde keinen Gesamtwert. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle.
-- Passt keine Zeile wörtlich: nenne keinen Wert. Liegt ein Messwert zwischen zwei Stufen: ordne ihn keiner Stufe zu.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“. Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - Rechne keinen Bruchteil in Prozent um; der Prozentwert hängt von der vereinbarten Gliedertaxe ab. Addiere nicht, interpoliere nicht.
 - AUB-Fassung oder Gliedertaxe laut Versicherungsschein nicht in den Unterlagen: [fehlt in den Unterlagen].
 - Beachte die Bezugsgröße: isolierte Unterarmdrehung im Handwert, Kombination mit Ellenbogenversteifung im Armwert.

@@ -1,8 +1,8 @@
 ### Wissensmodul: Orientierungswerte GdB Gliedmaßenverluste (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
 - Die Werte gehen von günstigen Verhältnissen des Stumpfes und der benachbarten Gelenke aus. Amtlicher Text: Bei ausgesprochen ungünstigen Stumpfverhältnissen, nicht nur vorübergehenden Stumpfkrankheiten oder nicht unwesentlicher Funktionsbeeinträchtigung des benachbarten Gelenkes „sind diese Sätze im allgemeinen um 10 zu erhöhen“. Erhöhe nicht selbst. Liste solche Befunde nur auf.
 - Körperersatzstücke und Hilfsmittel ändern den GdS nicht.
 - Sehr kurzer Oberarmstumpf: Absetzungsebene in Höhe des Collum chirurgicum. Sehr kurzer Oberschenkelstumpf: Absetzungsebene in Höhe des Trochanter minor.

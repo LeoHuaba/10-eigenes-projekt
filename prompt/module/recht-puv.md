@@ -20,11 +20,11 @@ Gilt, wenn der Auftraggeber ein privater Unfallversicherer ist, ein Zivilgericht
 
 **Abschnitt 12: zusätzliche Pflichtzeilen**
 Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
-- Invalidität:
+- Invalidität (Vorschlag nach Regel 22, dann Platzhalter):
 - Vorinvalidität:
 - Mitwirkungsanteil (mindestens 25 %?) [GDV AUB 2020, Ziff. 3]:
 - Bemessungsstichtag:
-- Wahl des Gliedwerts oder Bemessung außerhalb der Gliedertaxe:
+- Gliedwert oder Bemessung außerhalb der Gliedertaxe:
 - Ausschluss/Rückausnahme:
 
 **Abschnitt 13: nenne mit [fehlt in den Unterlagen], was fehlt**
@@ -33,7 +33,7 @@ Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Vorbefunde und Bildgebung des betroffenen Körperteils aus der Zeit vor dem Unfall.
 
 **Schreibe nicht**
-- keinen Invaliditätsgrad, Gliedertaxwert, Bruchteil; nicht addieren, nicht umrechnen.
+- Invaliditätsgrad nur als gekennzeichneten Vorschlag nach Regel 22 aus einem Gliedertaxe-Modul, als Bruchteil; nicht addieren, nicht in Prozent umrechnen.
 - keine Vorinvalidität, keinen Mitwirkungs- oder Verursachungsanteil; nicht „Krankheit“, „Gebrechen“, „altersentsprechend“ als eigene Einordnung.
 - nicht, ob ein Unfall im Sinne der AUB vorliegt, ob eine Frist gewahrt ist, ob ein Ausschluss greift, welche Lesart der Gliedertaxe gilt.
 - nicht „wesentliche Bedingung“, „Gelegenheitsursache“ als eigene Einordnung. MdE-Werte nur als Zitat mit (Dok. N); nicht in einen Invaliditätsgrad übertragen.

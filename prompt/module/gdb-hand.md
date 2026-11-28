@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte GdB Handgelenk, Hand und Finger (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert und keine Stufe aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
-- Weicht ein Messwert von der Zeile ab: ordne ihn keiner Zeile zu.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
+- Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - Stelle die Zeile nur neben den dokumentierten Befund. Spannen („40-50“) unverändert nennen.
 - Amtliche Erläuterungen (wörtlich): „Versteifungen der Finger in Streck- oder starker Beugestellung sind oft störender als ein glatter Verlust.“ „Obige Sätze gelten für den Gesamtverlust der Finger bei reizlosen Stumpfverhältnissen. Bei Verlust einzelner Fingerglieder sind sie herabzusetzen, bei schlechten Stumpfverhältnissen zu erhöhen.“ Setze selbst nichts herab oder herauf.
 - Nicht in dieser Tabelle: Verlust der ganzen Hand, Nervenausfälle der oberen Gliedmaße, Lunatum-Malazie während der notwendigen Immobilisierung, Endoprothesen kleiner Gelenke (Nr. 18.12). Nenne dafür aus diesem Modul keinen Wert.

@@ -1,11 +1,11 @@
 ### Wissensmodul: Orientierungswerte Invalidität Gliedertaxe und regionübergreifende Eckwerte (private Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, addiere und interpoliere nicht, bilde keinen Gesamtwert. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
 - Rechne keinen Bruchteil in Prozent um. Der Prozentwert hängt von der vereinbarten Gliedertaxe ab.
 - Die Musterwerte sind „unverbindlich und rein fakultativ“; der Vertrag kann abweichen. AUB-Fassung/Gliedertaxe laut Versicherungsschein nicht in den Unterlagen: [fehlt in den Unterlagen].
 - Die Werte sind Eckwerte: mehrere Befunde einer Gliedmaße nie addieren.
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle. Passt keine Zeile wörtlich oder weicht ein Messwert ab: nenne keinen Wert.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor. Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“. Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - Nervenausfälle: nenne keinen Wert, verweise auf die neurologische Zusatzbegutachtung. Den altersabhängigen Endoprothesenzuschlag (GK14, zurückgenommen) nie ausrechnen.
 
 Quellen und Stand: AUB 2020 = GDV-Muster, Stand Juni 2025. AUB 88 = Versichererabdruck, Stand 8/2014. FGIMB 2024 = Bemessungsempfehlungen der Fachgesellschaft, Stand 09/2024. LUD25 = Lehrbuchstand 2025 (Abdruck FGIMB „Stand 04/2024“). GK14 = Stand 2014, zurückgenommene ältere Empfehlungen.

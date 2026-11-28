@@ -21,7 +21,7 @@ Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Einordnung als Unfallfolge:
 - Übereinstimmung von Klagen und Befund:
 - MdE vom Wiedereintritt der Arbeitsfähigkeit bis zum Tag vor der Untersuchung:
-- MdE ab dem Untersuchungstag:
+- MdE ab dem Untersuchungstag (Vorschlag nach Regel 22, dann Platzhalter):
 - MdE danach, längstens bis Ende des dritten Jahres nach dem Unfall [A 4200 (10/25)]:
 - Bei Nachprüfung: Änderung gegenüber den benannten Vergleichsbefunden:
 
@@ -32,7 +32,7 @@ Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - von–bis-Angaben aus Abschnitt 6 und 11.
 
 **Schreibe nicht**
-- keine MdE nennen, staffeln oder schätzen; keine Gesamtvergütung, keinen Nachuntersuchungstermin.
+- MdE nur als gekennzeichneten Vorschlag nach Regel 22 aus einem MdE-Modul; nicht staffeln, nicht aus eigenem Wissen schätzen; keine Gesamtvergütung, keinen Nachuntersuchungstermin.
 - nicht, ob eine Tätigkeit versichert war, ob ein „äußeres Ereignis“ oder eine „Eigenbewegung“ vorlag.
 - nicht, ob etwas Unfallfolge, Schadensanlage oder Vorerkrankung ist; nicht „zweifelsfrei“, nicht „im Vollbeweis gesichert“.
 - MdE-Werte aus Vorgutachten und Zusatzgutachten nur als Zitat mit (Dok. N); nicht addieren.

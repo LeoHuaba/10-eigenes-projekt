@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte MdE Ellenbogen und Unterarm (gesetzliche Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, bilde keine Gesamt-MdE. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle.
-- Passt keine Zeile wörtlich: nenne keinen Wert.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
 - Ordne keinen Befund einer Stufe zu. Bilde keine Zwischenwerte.
 - Für Pseudarthrosen und Achs- oder Drehfehlstellungen an Ober- und Unterarm steht hier kein Wert. Nenne keinen.
 

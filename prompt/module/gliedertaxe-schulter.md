@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte Invalidität Schulter und Oberarm (private Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, bilde keinen Gesamtwert. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle.
-- Passt keine Zeile wörtlich oder weicht ein Messwert ab: nenne keinen Wert, ordne nichts zu.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“. Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - Rechne keinen Bruchteil in Prozent um; der Prozentwert hängt von der vereinbarten Gliedertaxe ab. Addiere nicht, interpoliere nicht.
 - AUB-Fassung oder Gliedertaxe laut Versicherungsschein nicht in den Unterlagen: [fehlt in den Unterlagen].
 - Nenne bei Schulterfolgen beide Lesarten nebeneinander: Zwanzigstel des Armwerts und Prozentwert laut Tab. 5.19. Wähle keine Lesart. Frage in Abschnitt 13 nach der Vorgabe des Auftraggebers.

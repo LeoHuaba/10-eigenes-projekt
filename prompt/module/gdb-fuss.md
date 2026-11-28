@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte GdB Sprunggelenk, Fuß und Zehen (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert und keine Stufe aus, rechne und interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
-- Weicht ein Messwert von der Zeile ab: ordne ihn keiner Zeile zu.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
+- Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - OSG-Endoprothese, Unterschenkelverlust, Beinverkürzung, Nervenausfälle: nicht in diesem Modul.
 
 Quellen und Stand: VersMedV = Versorgungsmedizin-Verordnung, zuletzt geändert durch Verordnung vom 29.09.2025, Teil B Nr. 18 unverändert, abgerufen 27.11.2026, Nr. 18.14.

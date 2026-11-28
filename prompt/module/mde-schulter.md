@@ -1,6 +1,6 @@
 ### Wissensmodul: Orientierungswerte MdE Schulter und Oberarm (gesetzliche Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als "Orientierungswert laut ‹Quelle, Stand›: ‹Wert›". Wähle keinen Wert aus, rechne nicht, bilde keine Gesamt-MdE. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
 - Nur in Abschnitt 12 nennen. Nenne immer alle Quellen der Zeile.
 - Ordne keinen Messwert einer Stufe zu.

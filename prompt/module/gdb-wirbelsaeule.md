@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte GdB Wirbelsäule (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
 - Die Tabelle stuft nach funktionellen Auswirkungen und Zahl der betroffenen Abschnitte, nicht nach Diagnose oder Bildgebung.
-- Stelle die Zeile nur neben den dokumentierten Befund. Passt keine Zeile wörtlich: nenne keinen Wert.
+- Stelle die Zeile nur neben den dokumentierten Befund. Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
 - Suche in den Unterlagen nach Bewegungsmaßen, Verformung, Instabilität, Häufigkeit und Dauer von Wirbelsäulensyndromen, Zahl der betroffenen Abschnitte, motorischen Ausfällen und Orthesenversorgung. Fehlende Angaben: Rückfrage in Abschnitt 13.
 - Laut amtlichem Text „zusätzlich zu berücksichtigen“ (ohne Zahlenwert): anhaltende Funktionsstörungen infolge Wurzelkompression mit motorischen Ausfallerscheinungen, intermittierende Störungen bei der Spinalkanalstenose, Auswirkungen auf die inneren Organe (z. B. Atemfunktionsstörungen).
 

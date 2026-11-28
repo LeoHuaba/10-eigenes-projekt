@@ -1,8 +1,8 @@
 ### Wissensmodul: Orientierungswerte GdB regionübergreifend (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
 - Der Wert richtet sich nach der Funktionsbeeinträchtigung. Bildgebung oder eine durchgeführte Operation allein begründen keinen GdS.
 - Endoprothesenwerte sind Mindestwerte „bei bestmöglichem Behandlungsergebnis“. Liste Angaben zu Beweglichkeit, Belastbarkeit, Nervenschädigung, Muskelminderung und Narbenbildung in Abschnitt 12 auf. Ob daraus ein höherer Wert folgt, entscheidet die Gutachterin/der Gutachter.
 - Kein Zahlenwert hinterlegt: Endoprothesen kleiner Gelenke, Pseudarthrosen, habituelle Luxationen, chronische Osteomyelitis.

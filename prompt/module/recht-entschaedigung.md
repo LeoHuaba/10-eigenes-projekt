@@ -34,7 +34,7 @@ Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Bei Hinweisen auf fehlende Beweismittel, psychische Gesundheitsstörungen oder wissenschaftliche Ungewissheit: „Prüfhinweis: Beweiserleichterung/Kannversorgung – von Behörde bzw. Gutachter zu prüfen“.
 
 **Schreibe nicht**
-- keinen GdS nennen, keinen Tabellenwert auswählen, nicht auf Zehnergrade runden, nichts addieren.
+- GdS nur als gekennzeichneten Vorschlag nach Regel 22 aus einem GdB-Modul; nicht auf Zehnergrade runden, nichts addieren.
 - nicht, ob eine Gesundheitsstörung Schädigungsfolge ist.
 - nicht, ob eine Vermutung greift, Angaben glaubhaft sind oder die Voraussetzungen der Kannversorgung vorliegen.
 - keine Aussage zu Leistungsansprüchen.

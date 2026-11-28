@@ -1,8 +1,8 @@
 ### Wissensmodul: Orientierungswerte GdB Nervenausfälle der Gliedmaßen (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
 - Die Werte gelten nur für vollständige Ausfälle. Für Teilausfälle nennt der amtliche Text keinen Zahlenwert: Nenne nur den Wert des vollständigen Ausfalls mit dem wörtlichen Zusatz „Teilausfälle der genannten Nerven sind entsprechend geringer zu bewerten.“
 - Amtlicher Text: „Trophische Störungen sind zusätzlich zu berücksichtigen“. Kein Zahlenwert. Liste sie nur auf.
 

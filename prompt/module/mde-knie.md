@@ -1,10 +1,10 @@
 ### Wissensmodul: Orientierungswerte MdE Knie und Unterschenkel (gesetzliche Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, bilde keine Gesamt-MdE. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle.
-- Passt keine Zeile wörtlich: nenne keinen Wert.
-- Weicht ein Messwert von der Zeile ab: ordne ihn keiner Zeile zu.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
+- Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 
 Quellen und Stand: DGUV 2025 = DGUV-Konsens 12/2025, Neufälle ab 01.01.2026. DGUV 2019 = DGUV-Konsens 10/2019, Gliedmaßenverluste. DGOU 2021 = Fachgesellschaft. GK14 = Stand 2014. GK08 = Stand 2008. LUD25 = Lehrbuchstand.
 Alle Werte in v. H. TEP = Totalendoprothese.

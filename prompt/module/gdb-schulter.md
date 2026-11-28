@@ -1,9 +1,9 @@
 ### Wissensmodul: Orientierungswerte GdB Schulter und Oberarm (Schwerbehindertenrecht)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert und keine Stufe aus, rechne nicht, interpoliere nicht, addiere nicht, bilde keinen Gesamt-GdB. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
-- Passt keine Zeile wörtlich: nenne keinen Wert.
-- Weicht ein Messwert von der Zeile ab: ordne ihn keiner Zeile zu.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“.
+- Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
 - Stelle die Zeile nur neben den dokumentierten Befund. Spannen („40-50“) unverändert nennen.
 - Amtliche Erläuterung (wörtlich): „Eine Versteifung im Schultergelenk in einem Abspreizwinkel um ca. 45° und leichter Vorhalte gilt als funktionell günstig.“
 - Nicht in dieser Tabelle: Endoprothese des Schultergelenks (Nr. 18.12), Verlust eines Armes, Verkürzung des Armes, Nervenausfälle der oberen Gliedmaße, allgemeine Regeln zu Pseudarthrosen und habituellen Luxationen (Nr. 18.11). Nenne dafür aus diesem Modul keinen Wert.

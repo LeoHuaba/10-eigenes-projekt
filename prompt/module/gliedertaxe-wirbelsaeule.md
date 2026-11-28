@@ -1,11 +1,11 @@
 ### Wissensmodul: Orientierungswerte Invalidität Wirbelsäule, Becken, Brustkorb, Bauchdecke (private Unfallversicherung)
 
-Zitiere einen passenden Wert nur wörtlich als „Orientierungswert laut ‹Quelle, Stand›: ‹Wert›“. Wähle keinen Wert aus, rechne nicht, addiere und interpoliere nicht, bilde keinen Gesamtwert. Danach immer: [gutachterliche Festlegung erforderlich].
+Mache aus dieser Tabelle einen Vorschlag nach Regel 22 des Grund-Prompts („Vorschlag (keine Festlegung): …“). Rechne nicht, addiere nicht, bilde keinen Gesamtwert aus mehreren Zeilen.
 
 - Wirbelsäule: Nenne keinen Prozentwert. FGIMB 2024: „Die Invalidität ist nicht punkt-/prozentgenau zu beziffern.“ Stelle nur die dokumentierten Angaben zusammen: betroffene Region und Segmente, Versteifungsstrecke, Messwerte der Beweglichkeit, Bildgebungswinkel, neurologischer Befund. Fehlendes: [fehlt in den Unterlagen].
 - Ältere feste Prozentstufen der Wirbelsäule (GK14) nie als Orientierungswert nennen.
-- Passt keine Zeile wörtlich: nenne keinen Wert. Weicht ein Befund von der Zeile ab: ordne ihn keiner Zeile zu.
-- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle.
+- Passt keine Zeile: „Vorschlag nicht möglich: keine passende Tabellenzeile“. Liegt ein Messwert zwischen zwei Zeilen: nenne beide Zeilen und schlage die Spanne ihrer Werte vor.
+- Steht in der Zeile „Quellenkonflikt:“: nenne alle Werte der Zeile mit Quelle und schlage die Spanne vor.
 - AUB-Fassung laut Versicherungsschein nicht in den Unterlagen: [fehlt in den Unterlagen]. Hinweise auf Zusatzbegutachtung (neurologisch, psychiatrisch, internistisch): Abschnitt 13.
 
 Quellen und Stand: FGIMB 2024 = Bemessungsempfehlungen der Fachgesellschaft, Stand 09/2024. LUD25 = Lehrbuchstand 2025 (Abdruck FGIMB „Stand 04/2024“). GK14 (Stand 2014), GK08 (Stand 2008) = zurückgenommene ältere Empfehlungen.

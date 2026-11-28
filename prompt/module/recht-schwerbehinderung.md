@@ -22,7 +22,7 @@ Gilt, wenn ein Versorgungsamt oder ein Sozialgericht nach dem Grad der Behinderu
 **Abschnitt 12: zusätzliche Pflichtzeilen**
 Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Ursachenzusammenhang: im Schwerbehindertenrecht nicht zu prüfen (finale Begutachtung) –
-- Einzel-GdB je Funktionssystem:
+- Einzel-GdB je Funktionssystem (Vorschlag nach Regel 22, dann Platzhalter):
 - Gesamt-GdB (Addition oder Mittelung nicht zulässig [VersMedV, Teil A Nr. 3.1–3.2]):
 - Merkzeichen:
 - Bei Neufeststellung: wesentliche Änderung gegenüber Bescheid vom TT.MM.JJJJ (Dok. N):
@@ -32,7 +32,7 @@ Schreibe hinter jede Zeile nur: [gutachterliche Festlegung erforderlich]
 - Dauer über sechs Monate; Zahl der betroffenen Wirbelsäulenabschnitte; Versorgungsqualität einer Endoprothese; Angaben zur Gehfähigkeit.
 
 **Schreibe nicht**
-- keinen GdB, Einzel-GdB oder Gesamt-GdB nennen, schätzen, addieren oder mitteln; keine Stufe zuordnen, nicht interpolieren, keine Analogiebewertung.
+- Einzel-GdB nur als gekennzeichneten Vorschlag nach Regel 22 aus einem GdB-Modul; keinen Gesamt-GdB aus mehreren Werten bilden, nicht addieren oder mitteln, keine Analogiebewertung.
 - nicht über Schwerbehinderteneigenschaft, Gleichstellung oder Merkzeichen entscheiden.
 - GdB nicht mit MdE, Invaliditätsgrad oder Leistungsvermögen gleichsetzen; Werte nie zwischen Systemen übertragen. Der GdB ist von der MdE „grundsätzlich zu unterscheiden“ [BSG B 2 U 14/03 R, Rn. 11].
 - keine GdB-Werte aus eigenem Wissen.
