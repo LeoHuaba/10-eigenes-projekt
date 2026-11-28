@@ -1,0 +1,209 @@
+{
+  "quelle": "Framework Gutachten Agent Lehrbuchabgleich (reports/ im Team-Repository LeoHuaba/10-eigenes-projekt, Stand 27.11.2026)",
+  "hinweis": "Wortgetreue Auszüge. Änderungen nur im Framework vornehmen und danach neu zerlegen.",
+  "regionen": [
+    {
+      "kuerzel": "SCH",
+      "name": "Schulter und Oberarm",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "SCH/messregeln.md",
+          "zeichen": 16804
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "SCH/guv-mde.md",
+          "zeichen": 14646
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "SCH/puv-invaliditaet.md",
+          "zeichen": 7692
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "SCH/sgb9-gdb.md",
+          "zeichen": 3333
+        }
+      }
+    },
+    {
+      "kuerzel": "ELL",
+      "name": "Ellenbogen und Unterarm",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "ELL/messregeln.md",
+          "zeichen": 9259
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "ELL/guv-mde.md",
+          "zeichen": 12382
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "ELL/puv-invaliditaet.md",
+          "zeichen": 6952
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "ELL/sgb9-gdb.md",
+          "zeichen": 3665
+        }
+      }
+    },
+    {
+      "kuerzel": "HAN",
+      "name": "Handgelenk, Hand und Finger",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "HAN/messregeln.md",
+          "zeichen": 20988
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "HAN/guv-mde.md",
+          "zeichen": 24464
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "HAN/puv-invaliditaet.md",
+          "zeichen": 9963
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "HAN/sgb9-gdb.md",
+          "zeichen": 4818
+        }
+      }
+    },
+    {
+      "kuerzel": "HUE",
+      "name": "Hüfte und Oberschenkel",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "HUE/messregeln.md",
+          "zeichen": 15562
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "HUE/guv-mde.md",
+          "zeichen": 14357
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "HUE/puv-invaliditaet.md",
+          "zeichen": 6115
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "HUE/sgb9-gdb.md",
+          "zeichen": 6371
+        }
+      }
+    },
+    {
+      "kuerzel": "KNI",
+      "name": "Knie und Unterschenkel",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "KNI/messregeln.md",
+          "zeichen": 16261
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "KNI/guv-mde.md",
+          "zeichen": 19532
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "KNI/puv-invaliditaet.md",
+          "zeichen": 9451
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "KNI/sgb9-gdb.md",
+          "zeichen": 6449
+        }
+      }
+    },
+    {
+      "kuerzel": "FUS",
+      "name": "Sprunggelenk, Fuß und Zehen",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "FUS/messregeln.md",
+          "zeichen": 15112
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "FUS/guv-mde.md",
+          "zeichen": 17001
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "FUS/puv-invaliditaet.md",
+          "zeichen": 10052
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "FUS/sgb9-gdb.md",
+          "zeichen": 7541
+        }
+      }
+    },
+    {
+      "kuerzel": "WS",
+      "name": "Wirbelsäule",
+      "teile": {
+        "messregeln": {
+          "titel": "Messregeln und Prüfliste (Teil C)",
+          "datei": "WS/messregeln.md",
+          "zeichen": 22279
+        },
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "WS/guv-mde.md",
+          "zeichen": 21937
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "WS/puv-invaliditaet.md",
+          "zeichen": 16612
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "WS/sgb9-gdb.md",
+          "zeichen": 6849
+        }
+      }
+    },
+    {
+      "kuerzel": "ALLG",
+      "name": "Regionübergreifend (Gliedmaßenverluste, Endoprothesen, Nerven, Arthrose u. a.)",
+      "teile": {
+        "guv-mde": {
+          "titel": "Orientierungswerte MdE – gesetzliche Unfallversicherung (R1)",
+          "datei": "ALLG/guv-mde.md",
+          "zeichen": 46711
+        },
+        "puv-invaliditaet": {
+          "titel": "Orientierungswerte Invalidität – private Unfallversicherung (R2)",
+          "datei": "ALLG/puv-invaliditaet.md",
+          "zeichen": 24924
+        },
+        "sgb9-gdb": {
+          "titel": "Orientierungswerte GdB – Schwerbehindertenrecht (R5)",
+          "datei": "ALLG/sgb9-gdb.md",
+          "zeichen": 23981
+        }
+      }
+    }
+  ]
+}
