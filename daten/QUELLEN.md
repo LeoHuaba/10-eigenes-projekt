@@ -5,6 +5,7 @@ Dieser Ordner ist absichtlich leer. Legt hier eure Testdaten ab und tragt jede Q
 | Datei oder Ordner | Inhalt | Herkunft und Lizenz |
 |---|---|---|
 | `fall-01/` | Fiktiver Fall distale Radiusfraktur rechts: Erstbericht (01) und OP-/Verlaufsbericht (02) | Vom Team frei erfunden (synthetisch), keine echten Personen; im Repo seit Commit 7c93d57 |
+| `fall-02-humerus-luxationsfraktur/` | Fiktive BG-Akte, 33 Dokumente (55 Seiten als PDF): vordere Luxationsfraktur rechte Schulter (Arbeitsunfall 18.11.2024), übersehene Luxation, N.-axillaris-Läsion, Schraubenperforation, Low-grade-Infektion, Kopfnekrose, Arthrolyse, Reha, EFL, Auftrag Zusammenhangsgutachten. Enthält absichtlich Widersprüche (Unfallzeit, Sturzhöhe, Hergang, Händigkeit, Seitenangabe im Röntgen 09/2026, zwei MdE-Schätzungen) und eine Vorerkrankung (Impingement 2019) | Mit KI (Claude) am 28.11.2026 erfunden, synthetisch, medizinisch nicht geprüft; PDF mit `werkzeuge/akte-als-pdf.js` erzeugt |
 
 ## Regeln
 - Nur öffentliche, offen lizenzierte oder selbst erfundene Daten. Niemals echte Patientendaten.
