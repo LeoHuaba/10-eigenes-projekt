@@ -16,6 +16,9 @@ const LLM_TEMPERATURE = process.env.LLM_TEMPERATURE ? Number(process.env.LLM_TEM
 const LLM_BACKEND = (process.env.LLM_BACKEND || '').toLowerCase();
 // Kontextlänge für Ollama (Ollama schneidet sonst still auf 2.048–4.096 Token ab)
 const LLM_KONTEXT = Number(process.env.LLM_KONTEXT) || 65536;
+// Nachdenken beim Gutachten: an (Standard) oder aus. Mit qwen3.8:27b über Ollama bricht der Entwurf mit
+// Nachdenken nach ca. 21.000 Token ab (Test 28.11.2026); ohne Nachdenken wird er vollständig.
+const GUTACHTEN_DENKEN = !/^(aus|nein|false|0)$/i.test(String(process.env.GUTACHTEN_DENKEN || 'an').trim());
 // Modell für das Ablesen gescannter PDF-Seiten (muss Bilder verstehen)
 const VISION_MODEL = process.env.VISION_MODEL || '';
 // Vorgaben (Anweisungen an das Modell) liegen im Ordner grundlagen/. Welche Standard ist, steht in .env.
@@ -474,7 +477,11 @@ async function streameModell(res, messages, { logName, vorab = [], denken = true
   // Antwort Stück für Stück als Ereignisse (eine JSON-Zeile je Ereignis) an den Browser weiterreichen:
   // {art:'denkt', zeichen} · {art:'text', d} · {art:'ende', grund} · {art:'fehler', text}
   res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' });
-  const sende = (o) => res.write(JSON.stringify(o) + '\n');
+  let textEnde = ''; // letzte Zeichen des Textes, um ein Ende mitten im Satz zu erkennen
+  const sende = (o) => {
+    if (o.art === 'text') textEnde = (textEnde + o.d).slice(-200);
+    res.write(JSON.stringify(o) + '\n');
+  };
   for (const o of vorab) sende(o);
   const decoder = new TextDecoder();
   let puffer = '';
@@ -554,11 +561,14 @@ async function streameModell(res, messages, { logName, vorab = [], denken = true
     // Abbruch durch Nutzer oder Verbindungsfehler
   }
   if (vorlauf) { const v = vorlauf; vorlauf = ''; denkVorbei = true; text(v); }
+  // Manche Modelle (z. B. qwen3.8:27b in Ollama) beenden sehr lange Antworten nach ca. 21.000 erzeugten Token
+  // ohne Hinweis mitten im Satz („stop“). Endet der Text nicht mit einem Satz-/Tabellen-/Klammerende, warnen.
+  const mittenImSatz = grund === 'stop' && textZeichen > 500 && !/[.!?…)\]"“”*|:]\s*$/.test(textEnde);
   if (!res.writableEnded && !res.destroyed) {
-    sende({ art: 'ende', grund: grund || 'unbekannt', textZeichen, denkZeichen });
+    sende({ art: 'ende', grund: grund || 'unbekannt', textZeichen, denkZeichen, mittenImSatz });
     res.end();
   }
-  console.log(`${logName} beendet (Grund: ${grund || 'unbekannt'}, ${textZeichen} Zeichen Text)`);
+  console.log(`${logName} beendet (Grund: ${grund || 'unbekannt'}, ${textZeichen} Zeichen Text${mittenImSatz ? ', endet mitten im Satz' : ''})`);
 }
 
 // ---------- Aktuelle Untersuchung strukturieren ----------
@@ -676,7 +686,7 @@ async function gutachten(req, res) {
   return streameModell(res, [
     { role: 'system', content: systemText },
     { role: 'user', content: dokumente + referenzText },
-  ], { logName: 'Gutachten', vorab });
+  ], { logName: 'Gutachten', vorab, denken: GUTACHTEN_DENKEN });
 }
 
 // ---------- PDF: gescannte Seite mit dem Bild-Sprach-Modell ablesen ----------
@@ -770,5 +780,6 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log(`Gutachten-Assistent läuft: http://localhost:${PORT}`);
   console.log(`Modell: ${LLM_MODEL} unter ${LLM_URL}`);
   console.log(`Spracherkennung: ${STT_MODEL || (EIGENE_STT ? 'whisper' : '(automatisch: Voxtral)')} unter ${STT_URL}`);
+  console.log(`Nachdenken beim Gutachten: ${GUTACHTEN_DENKEN ? 'an' : 'aus'} (GUTACHTEN_DENKEN)`);
   referenz.vorbereiten();
 });

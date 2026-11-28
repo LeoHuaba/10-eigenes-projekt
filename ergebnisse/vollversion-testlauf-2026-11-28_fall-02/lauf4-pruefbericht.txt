@@ -1,0 +1,26 @@
+Prüfbericht
+162/172
+Werte wörtlich in den Unterlagen belegt
+10
+Werte nicht in den Unterlagen gefunden
+0
+Werte aus anderem Dokument als angegeben
+0
+Werte aus Orientierungswerten
+1/0/1
+Marker FEHLT / UNKLAR / TABELLENWERT
+Nicht in den Unterlagen gefunden – bitte prüfen (10)
+Datum 25.11.2026 – Zeile 7: **Untersuchung am:** 25.11.2026
+Datum 25.11.2026 – Zeile 8: **Grundlagen:** Aktenauszug (Dokumente 1–33), eigene Untersuchung am 25.11.2026, Bildgebung (Röntgen, CT, MRT, EMG/ENG)
+Neutral-Null-Wert 60-0-30 – Zeile 76: - Dok. 34 (Eigene Untersuchung, 25.11.2026): 60-0-30.
+Datum 25.11.2026 – Zeile 76: - Dok. 34 (Eigene Untersuchung, 25.11.2026): 60-0-30.
+Datum 25.11.2026 – Zeile 93: ## 4. Untersuchungsbefund (25.11.2026)
+Neutral-Null-Wert 60-0-30 – Zeile 108: | Arm seitwärts/körperwärts heben | 60-0-30 | 95-0-30 | 170-0-40 |
+Neutral-Null-Wert 95-0-30 – Zeile 108: | Arm seitwärts/körperwärts heben | 60-0-30 | 95-0-30 | 170-0-40 |
+ICD-Code M19.0 – Zeile 145: 4. Sekundäre Omarthrose Grad II (M19.0)
+Datum 25.03.2026 – Zeile 191: - **Reha-Klinik (25.03.2026):** Schätzt 25 v. H. ab. Dies ist zu niedrig, da die chronische Nekrose und Omarthrose nicht ausreichend gewichtet werden.
+ICD-Code M19.0 – Zeile 202: 1. **Gesundheitsstörungen:** Vordere Luxationsfraktur, N. axillaris-Läsion, Humeruskopfnekrose, Omarthrose, Schultersteife, chronischer Schmerz. ICD-Codes: S42.
+
+Automatische Prüfung im Programm. Sie findet nicht alle Fehler und ersetzt nicht die Kontrolle am Original.
+
+Als Word he

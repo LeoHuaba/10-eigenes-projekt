@@ -487,6 +487,7 @@ PDF ──► pdf.js im Browser ──► je Seite:
 | `LLM_BACKEND` | leer (automatisch) | `openai` oder `ollama` erzwingen |
 | `LLM_KONTEXT` | `65536` | Kontextlänge für Ollama |
 | `VISION_MODEL` | = `LLM_MODEL` | Modell für gescannte PDF-Seiten |
+| `GUTACHTEN_DENKEN` | `an` | Nachdenken beim Gutachten `an`/`aus`. Für `qwen3.8:27b` über Ollama/RunPod `aus`: Mit Nachdenken beendet das Modell lange Entwürfe nach ca. 21.000 erzeugten Token mitten im Satz (unabhängig von `num_ctx`, `num_predict` und spekulativem Dekodieren; Test 28.11.2026). Endet ein Entwurf mitten im Satz, zeigt die Seite eine Warnung (`mittenImSatz` im Ende-Ereignis). |
 
 ### 17.5 Tests (Vollversion)
 

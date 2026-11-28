@@ -361,3 +361,40 @@ test('Final F2: Denktext mit einzelnem </think> erreicht weder Seitentext noch S
     assert.equal(e.filter((x) => x.art === 'text').map((x) => x.d).join(''), 'Ergebnis');
   });
 });
+
+// ---------- Vorzeitiges Ende (Test 28.11.2026, qwen3.8:27b über Ollama) ----------
+test('Ollama: GUTACHTEN_DENKEN=aus sendet think:false beim Gutachten', async () => {
+  await mitOllama(async (app, modell) => {
+    const r = await fetch(`${app.basis}/api/gutachten`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ befunde: [{ name: 'a.md', text: 'Befund' }] }) });
+    await r.text();
+    const anfrage = JSON.parse(modell.anfragen.find((a) => a.url === '/api/chat').body);
+    assert.equal(anfrage.think, false);
+  }, { GUTACHTEN_DENKEN: 'aus' });
+});
+
+const langerText = 'Der Befund ist ausführlich beschrieben. '.repeat(20);
+const ollamaMitText = (inhalt) => (req, body, res) => {
+  if (req.url === '/api/version') return json(res, 200, { version: '0.13.0' });
+  if (req.url === '/v1/models') return json(res, 200, { data: [{ id: 'qwen3.5:9b' }] });
+  if (req.url === '/api/chat') return ndjson(res, [{ message: { role: 'assistant', content: inhalt }, done: false }, { message: { role: 'assistant', content: '' }, done: true, done_reason: 'stop' }]);
+  json(res, 404, {});
+};
+async function gutachtenEnde(inhalt) {
+  const modell = await starteModellserver(ollamaMitText(inhalt));
+  const app = await starteApp({ LLM_URL: modell.url, LLM_MODEL: 'qwen3.5:9b', STT_URL: 'http://127.0.0.1:9/v1' });
+  try {
+    const r = await fetch(`${app.basis}/api/gutachten`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ befunde: [{ name: 'a.md', text: 'Befund' }] }) });
+    return (await leseStream(r)).find((x) => x.art === 'ende');
+  } finally { await app.stoppen(); await modell.schliessen(); }
+}
+
+test('Gutachten, das mitten im Satz endet, wird als mittenImSatz gemeldet', async () => {
+  const ende = await gutachtenEnde(langerText + 'Die Humeruskopfnekrose ist im Stadium III (begin');
+  assert.equal(ende.grund, 'stop');
+  assert.equal(ende.mittenImSatz, true);
+});
+
+test('Vollständiges Gutachten (Satzende, Platzhalter) gilt nicht als mittenImSatz', async () => {
+  assert.equal((await gutachtenEnde(langerText + 'Ort, Datum\n[Unterschrift]')).mittenImSatz, false);
+  assert.equal((await gutachtenEnde(langerText + 'Ende des Entwurfs.')).mittenImSatz, false);
+});
