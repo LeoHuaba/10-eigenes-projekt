@@ -63,6 +63,11 @@
   .befundliste .kontext { display: block; color: var(--leise); font-size: .9rem; }
   .karte h3 { font-size: 1rem; margin: 14px 0 4px; }
   .klein-text { color: var(--leise); font-size: .9rem; }
+  .diktat { margin-top: 14px; padding-top: 4px; border-top: 1px dashed var(--rand); }
+  textarea.umschrift { min-height: 180px; margin-top: 6px; }
+  .namensfeld { width: 100%; max-width: 360px; font: inherit; padding: 8px 10px; margin: 4px 0 8px; display: block;
+    border: 1px solid var(--rand); border-radius: 8px; background: var(--bg); color: var(--text); }
+  #diktatStopp { border-color: var(--fehler); color: var(--fehler); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -81,6 +86,29 @@
       <strong>Befund-Dateien (.md) hierher ziehen</strong><br>oder klicken, um Dateien auszuwählen
     </div>
     <input type="file" id="dateiwahl" accept=".md,.markdown,text/markdown" multiple hidden>
+
+    <div class="diktat" id="diktatBereich">
+      <div class="knoepfe">
+        <button id="diktatStart">🎙 Befund diktieren</button>
+        <button id="diktatStopp" hidden>■ Aufnahme beenden</button>
+        <button id="audioWahlKnopf">Tonaufnahme hochladen</button>
+        <input type="file" id="audioWahl" accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg,.aiff" hidden>
+        <span class="laeuft" id="diktatLaeuft"></span>
+      </div>
+      <p class="klein-text" id="diktatStatus">Spracherkennung wird geprüft …</p>
+      <div id="umschriftBereich" hidden>
+        <div class="ki-hinweis">Automatische Umschrift – bitte vollständig prüfen und korrigieren, besonders Fachbegriffe, Zahlen, Seitenangaben und ICD-Codes.</div>
+        <label class="klein-text" for="umschriftName">Name des Dokuments</label>
+        <input type="text" id="umschriftName" class="namensfeld">
+        <textarea id="umschrift" class="umschrift" spellcheck="true"></textarea>
+        <div class="knoepfe">
+          <button class="haupt" id="umschriftUebernehmen">Geprüft – als Dokument übernehmen</button>
+          <button id="umschriftVerwerfen">Verwerfen</button>
+          <span class="klein-text" id="umschriftInfo"></span>
+        </div>
+      </div>
+    </div>
+
     <ul class="dateien" id="dateiliste"></ul>
     <div class="knoepfe">
       <button class="haupt" id="erstellen" disabled>Gutachten erstellen</button>
@@ -117,6 +145,7 @@
   const $ = (id) => document.getElementById(id);
   const befunde = []; // { name, text, groesse } – nur im Arbeitsspeicher dieser Seite
   let vorgabeOk = false, modellOk = false, laeuft = false, abbruch = null;
+  let diktatOk = false, diktatLaeuft = false;
 
   async function pruefeStatus() {
     try {
@@ -130,6 +159,10 @@
         (modellOk ? '<span class="ok">erreichbar</span>' : '<span class="nein">nicht erreichbar – läuft der Modell-Server?</span>') +
         ' · Gutachten-Vorgabe: ' +
         (vorgabeOk ? '<span class="ok">ausgefüllt</span>' : '<span class="nein">noch nicht ausgefüllt (gutachten-vorgabe.md)</span>');
+      diktatOk = !!s.diktatVerfuegbar;
+      $('diktatStatus').textContent = diktatOk
+        ? `Spracherkennung bereit (${s.diktatModell}). Aufnahmen werden nicht gespeichert.`
+        : 'Spracherkennung nicht erreichbar – läuft der RunPod-Pod und der Tunnel (Port 11436)?';
     } catch {
       $('status').innerHTML = '<span class="nein">Der App-Server antwortet nicht.</span>';
     }
@@ -141,7 +174,9 @@
   }
 
   function aktualisiere() {
-    $('erstellen').disabled = laeuft || befunde.length === 0;
+    $('erstellen').disabled = laeuft || diktatLaeuft || befunde.length === 0;
+    $('diktatStart').disabled = laeuft || diktatLaeuft || !diktatOk;
+    $('audioWahlKnopf').disabled = laeuft || diktatLaeuft || !diktatOk;
     $('abbrechen').hidden = !laeuft;
     const hatText = $('ergebnis').value.trim().length > 0;
     $('export').disabled = laeuft || !hatText;
@@ -268,11 +303,112 @@
       'Diese Werte stehen so in keinem Dokument – möglicherweise erfunden, umgerechnet oder abgeschrieben mit Fehler.');
     html += werteListe('Steht in einem anderen Dokument als angegeben', b.andereQuelle,
       'Der Wert steht in den Akten, aber nicht in dem Dokument, auf das die Zeile verweist.');
+    if (b.andereSchreibweise && b.andereSchreibweise.length) {
+      html += `<details><summary class="klein-text">${b.andereSchreibweise.length} Wert(e) in anderer Schreibweise belegt (zur Kenntnis)</summary>` +
+        werteListe('In anderer Schreibweise belegt', b.andereSchreibweise,
+          'Gilt als belegt: In der Akte steht derselbe Wert anders geschrieben, z. B. „50, 0, 55“ statt „50-0-55“ oder „2. Juni 2026“ statt „02.06.2026“ (typisch für Diktate).') +
+        '</details>';
+    }
     if (!z.auffaellig) html += '<p><strong>Keine Auffälligkeiten gefunden.</strong> Trotzdem jede Angabe am Original prüfen.</p>';
     $('pruefInhalt').innerHTML = html;
   }
 
   $('pruefen').addEventListener('click', pruefeEntwurf);
+
+  // ---------- Diktat: Aufnahme → Spracherkennung → prüfen → als Dokument übernehmen ----------
+  // Die Aufnahme bleibt nur im Arbeitsspeicher und wird nach der Umschrift verworfen.
+  let rekorder = null, tonSpur = null, aufnahmeTeile = [], aufnahmeUhr = null, diktatZaehler = 0;
+
+  function umschriftFrei() {
+    return !$('umschrift').value.trim() ||
+      confirm('Die bisherige Umschrift wurde noch nicht übernommen und wird ersetzt. Fortfahren?');
+  }
+
+  async function diktatStarten() {
+    $('meldung').textContent = '';
+    if (!umschriftFrei()) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      $('meldung').textContent = 'Aufnehmen ist hier nicht möglich (Browser oder Adresse ohne https). Alternativ eine Tonaufnahme hochladen.';
+      return;
+    }
+    try {
+      tonSpur = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      $('meldung').textContent = 'Kein Zugriff auf das Mikrofon. Bitte im Browser erlauben und erneut versuchen.';
+      return;
+    }
+    aufnahmeTeile = [];
+    rekorder = new MediaRecorder(tonSpur);
+    rekorder.ondataavailable = (e) => { if (e.data.size) aufnahmeTeile.push(e.data); };
+    rekorder.onstop = async () => {
+      tonSpur.getTracks().forEach((t) => t.stop());
+      clearInterval(aufnahmeUhr);
+      $('diktatStopp').hidden = true; $('diktatStart').hidden = false;
+      const aufnahme = new Blob(aufnahmeTeile, { type: rekorder.mimeType || 'audio/webm' });
+      aufnahmeTeile = [];
+      await umschreiben(aufnahme);
+    };
+    rekorder.start(1000);
+    diktatLaeuft = true; aktualisiere();
+    $('diktatStart').hidden = true; $('diktatStopp').hidden = false;
+    const start = Date.now();
+    aufnahmeUhr = setInterval(() => {
+      const s = Math.round((Date.now() - start) / 1000);
+      $('diktatLaeuft').textContent = `● Aufnahme läuft … ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }, 500);
+  }
+
+  async function umschreiben(aufnahme) {
+    diktatLaeuft = true; aktualisiere();
+    $('meldung').textContent = '';
+    const start = Date.now();
+    const uhr = setInterval(() => {
+      $('diktatLaeuft').textContent = `Umschrift wird erstellt … ${Math.round((Date.now() - start) / 1000)} s`;
+    }, 500);
+    try {
+      const r = await fetch('/api/diktat', {
+        method: 'POST', headers: { 'Content-Type': aufnahme.type || 'application/octet-stream' }, body: aufnahme,
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.fehler || 'Die Spracherkennung ist fehlgeschlagen.');
+      if (!d.text) throw new Error('In der Aufnahme wurde keine Sprache erkannt.');
+      diktatZaehler++;
+      $('umschriftName').value = `diktat-${new Date().toISOString().slice(0, 10)}-${diktatZaehler}.md`;
+      $('umschrift').value = d.text;
+      $('umschriftInfo').textContent = `${d.audioSekunden ?? '?'} s Aufnahme, umgeschrieben in ${d.rechenSekunden ?? '?'} s`;
+      $('umschriftBereich').hidden = false;
+      $('umschrift').focus();
+    } catch (e) {
+      $('meldung').textContent = e.message;
+    } finally {
+      clearInterval(uhr); $('diktatLaeuft').textContent = '';
+      diktatLaeuft = false; aktualisiere();
+    }
+  }
+
+  $('diktatStart').addEventListener('click', diktatStarten);
+  $('diktatStopp').addEventListener('click', () => { if (rekorder && rekorder.state !== 'inactive') rekorder.stop(); });
+  $('audioWahlKnopf').addEventListener('click', () => { if (umschriftFrei()) $('audioWahl').click(); });
+  $('audioWahl').addEventListener('change', async (e) => {
+    const datei = e.target.files[0]; e.target.value = '';
+    if (datei) await umschreiben(datei);
+  });
+
+  $('umschriftUebernehmen').addEventListener('click', () => {
+    const text = $('umschrift').value.trim();
+    if (!text) { $('meldung').textContent = 'Die Umschrift ist leer.'; return; }
+    let name = $('umschriftName').value.trim() || 'diktat.md';
+    if (!/\.md$/i.test(name)) name += '.md';
+    if (befunde.some((b) => b.name === name)) { $('meldung').textContent = `Es gibt schon ein Dokument „${name}“. Bitte einen anderen Namen wählen.`; return; }
+    const inhalt = `# Diktierter Befund (Umschrift)\n\n${text}\n`;
+    befunde.push({ name, text: inhalt, groesse: new Blob([inhalt]).size });
+    $('umschrift').value = ''; $('umschriftBereich').hidden = true; $('meldung').textContent = '';
+    aktualisiere();
+  });
+  $('umschriftVerwerfen').addEventListener('click', () => {
+    if ($('umschrift').value.trim() && !confirm('Umschrift wirklich verwerfen?')) return;
+    $('umschrift').value = ''; $('umschriftBereich').hidden = true;
+  });
 
   $('ergebnis').addEventListener('input', aktualisiere);
 
